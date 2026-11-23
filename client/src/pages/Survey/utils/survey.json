@@ -8344,7 +8344,17 @@
        "isExclusive": true
       }
      ],
-     "requiredIf": "{Q400.hours} empty and {Q400.minutes} empty"
+     "requiredIf": "{Q400.hours} empty and {Q400.minutes} empty",
+     "validators": [
+      {
+       "type": "expression",
+       "expression": "{Q400_noanswer} empty or ({Q400.hours} empty and {Q400.minutes} empty)",
+       "text": {
+        "default": "Enter either a time (hours/minutes) or Declined / Don't know, not both. Clear the one that doesn't apply.",
+        "es": "Ingrese un tiempo (horas/minutos) o No respondió / No lo sé, pero no ambos. Borre el que no corresponda."
+       }
+      }
+     ]
     },
     {
      "type": "radiogroup",
