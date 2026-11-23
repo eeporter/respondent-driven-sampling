@@ -8805,7 +8805,8 @@
      "title": "Please document any issues, exceptions, or important context about this survey (e.g., respondent left early, alternate contact information provided, questions skipped due to circumstances, etc.)"
     }
    ],
-   "navigationTitle": "End Page"
+   "navigationTitle": "End Page",
+   "visibleIf": "{yc_not_qualified} <> true"
   }
  ],
  "triggers": [

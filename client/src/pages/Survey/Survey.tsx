@@ -29,6 +29,9 @@ import {
 	recordSkippedAnswers
 } from './utils/surveyUtils';
 
+// Closing page for respondents who don't qualify for the survey.
+const DOES_NOT_QUALIFY_PAGE = 'outro_ineligible';
+
 // This component is responsible for rendering the survey and handling its logic
 // It uses the SurveyJS library to create and manage the survey
 // It also handles coupon code validation and geolocation
@@ -157,6 +160,17 @@ const Survey = () => {
 			const target = sender.visiblePages.indexOf(options.newCurrentPage);
 			const current = sender.currentPageNo;
 
+			// No going back from the "does not qualify" page (Previous, the page
+			// list or the browser's back button), so answers can't be changed to
+			// make the respondent qualify.
+			if (
+				options.oldCurrentPage?.name === DOES_NOT_QUALIFY_PAGE &&
+				target < current
+			) {
+				options.allow = false;
+				return;
+			}
+
 			// moving on from this page: validation has already passed, so anything
 			// still empty was genuinely skipped
 			if (target > current)
@@ -182,7 +196,13 @@ const Survey = () => {
 			}
 		});
 
+		const updatePrevButton = (sender: Model) => {
+			sender.showPrevButton =
+				sender.currentPage?.name !== DOES_NOT_QUALIFY_PAGE;
+		};
+		updatePrevButton(survey);
 		survey.onCurrentPageChanged.add(sender => {
+			updatePrevButton(sender);
 			visitedPages.add(sender.currentPageNo);
 			if (!isEditMode && sender.currentPage?.name) {
 				sender.setValue(LAST_PAGE_KEY, sender.currentPage.name);

@@ -314,6 +314,11 @@ export const initializeSurvey = (
 		if (surveyJson.triggers) {
 			delete surveyJson.triggers;
 		}
+		// The End Page is skipped for respondents who don't qualify, but volunteers
+		// can still leave notes on any survey from edit mode.
+		for (const page of surveyJson.pages) {
+			if (page.name === 'end_page') delete page.visibleIf;
+		}
 	}
 
 	const survey = new Model(surveyJson);
