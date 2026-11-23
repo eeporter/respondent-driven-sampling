@@ -169,7 +169,8 @@
      "visibleIf": "{date_of_birth} notempty and {location} notcontains \"Phone\""
     }
    ],
-   "navigationTitle": "Age Verification"
+   "navigationTitle": "Age Verification",
+   "visibleIf": "{consent_declined} <> true"
   },
   {
    "name": "yc_eligibility",
@@ -930,7 +931,8 @@
      "isRequired": true
     }
    ],
-   "navigationTitle": "Eligibility"
+   "navigationTitle": "Eligibility",
+   "visibleIf": "{consent_declined} <> true"
   },
   {
    "name": "survey-validation",
@@ -956,7 +958,8 @@
      "isRequired": true
     }
    ],
-   "navigationTitle": "Survey Validation"
+   "navigationTitle": "Survey Validation",
+   "visibleIf": "{consent_declined} <> true"
   },
   {
    "name": "yc_screening_cities",
@@ -8809,17 +8812,12 @@
    "visibleIf": "{yc_not_qualified} <> true"
   }
  ],
- "triggers": [
-  {
-   "type": "complete",
-   "expression": "{consent_given} = 'No'"
-  },
-  {
-   "type": "complete",
-   "expression": "{consent_participate} = 'No'"
-  }
- ],
+ "triggers": [],
  "calculatedValues": [
+  {
+   "name": "consent_declined",
+   "expression": "{consent_given} = 'No' or {consent_participate} = 'No'"
+  },
   {
    "name": "yc_age",
    "expression": "dateDiff({date_of_birth}, '2027-01-31', 'years')"
@@ -8842,7 +8840,7 @@
   },
   {
    "name": "yc_screened_in",
-   "expression": "({Q2} notempty and {Q2} <> 'Declined' and {Q2} <> 'Don\\'t know') or ({Q3} notempty and {Q3} <> 'Declined' and {Q3} <> 'Don\\'t know')"
+   "expression": "{consent_declined} <> true and (({Q2} notempty and {Q2} <> 'Declined' and {Q2} <> 'Don\\'t know') or ({Q3} notempty and {Q3} <> 'Declined' and {Q3} <> 'Don\\'t know'))"
   },
   {
    "name": "yc_not_qualified",

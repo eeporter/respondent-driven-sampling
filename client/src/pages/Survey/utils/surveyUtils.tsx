@@ -318,6 +318,9 @@ export const initializeSurvey = (
 		// can still leave notes on any survey from edit mode.
 		for (const page of surveyJson.pages) {
 			if (page.name === 'end_page') delete page.visibleIf;
+			// pages hidden only because consent was declined stay editable
+			if (page.visibleIf === '{consent_declined} <> true')
+				delete page.visibleIf;
 		}
 	}
 
