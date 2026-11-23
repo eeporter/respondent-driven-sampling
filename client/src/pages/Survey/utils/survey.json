@@ -8222,8 +8222,7 @@
       "default": "Other income or cash assistance benefit (specify):",
       "es": "Otro tipo de ingreso o asistencia en efectivo (especifique):"
      },
-     "visibleIf": "{Q55} contains 'Other income or cash assistance benefit (please specify):'",
-     "isRequired": true
+     "visibleIf": "{Q55} contains 'Other income or cash assistance benefit (please specify):'"
     },
     {
      "type": "text",
@@ -8232,8 +8231,7 @@
       "default": "Other food or nutrition assistance benefit (specify):",
       "es": "Otro beneficio de asistencia alimentaria o nutricional (especifique):"
      },
-     "visibleIf": "{Q55} contains 'Other food or nutrition assistance benefit (please specify):'",
-     "isRequired": true
+     "visibleIf": "{Q55} contains 'Other food or nutrition assistance benefit (please specify):'"
     },
     {
      "type": "text",
@@ -8242,8 +8240,7 @@
       "default": "Other health coverage (specify):",
       "es": "Otro seguro de salud (especifique):"
      },
-     "visibleIf": "{Q55} contains 'Other health coverage (please specify):'",
-     "isRequired": true
+     "visibleIf": "{Q55} contains 'Other health coverage (please specify):'"
     },
     {
      "type": "text",
@@ -8252,8 +8249,7 @@
       "default": "Other housing or employment benefit (specify):",
       "es": "Otros beneficios de vivienda o empleo (especifique):"
      },
-     "visibleIf": "{Q55} contains 'Other housing or employment benefit (please specify):'",
-     "isRequired": true
+     "visibleIf": "{Q55} contains 'Other housing or employment benefit (please specify):'"
     },
     {
      "type": "text",
@@ -8262,8 +8258,7 @@
       "default": "Other (specify):",
       "es": "Otro servicio, beneficio o asistencia (especifique):"
      },
-     "visibleIf": "{Q55} contains 'Other (please specify):'",
-     "isRequired": true
+     "visibleIf": "{Q55} contains 'Other (please specify):'"
     }
    ],
    "navigationTitle": "Education, Employment, & Benefits",
