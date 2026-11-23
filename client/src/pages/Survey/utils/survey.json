@@ -1879,7 +1879,8 @@
       "default": "Other (specify):",
       "es": "Otra (especifique):"
      },
-     "visibleIf": "{Q419} contains 'Other (please specify:)'"
+     "visibleIf": "{Q419} contains 'Other (please specify:)'",
+     "isRequired": true
     }
    ],
    "navigationTitle": "Experience of Homelessness",
@@ -3455,7 +3456,8 @@
       "default": "Other (specify):",
       "es": "Otro (especifique):"
      },
-     "visibleIf": "{Q13} contains 'Other, specify'"
+     "visibleIf": "{Q13} contains 'Other, specify'",
+     "isRequired": true
     }
    ],
    "navigationTitle": "Veteran Status",
@@ -4505,7 +4507,8 @@
         "default": "Other condition (specify):",
         "es": "Otra condición (especifique):"
        },
-       "visibleIf": "({panel.Q34c_Oth} notempty) and {panel.Q26c_unit} <> 'Respondent does not have a child under 18 living with them'"
+       "visibleIf": "({panel.Q34c_Oth} notempty) and {panel.Q26c_unit} <> 'Respondent does not have a child under 18 living with them'",
+       "isRequired": true
       },
       {
        "type": "radiogroup",
@@ -5338,7 +5341,8 @@
         "default": "Other (specify):",
         "es": "Otro (especifique):"
        },
-       "visibleIf": "({panel.Q33f} contains 'Other, specify') and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'"
+       "visibleIf": "({panel.Q33f} contains 'Other, specify') and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'",
+       "isRequired": true
       },
       {
        "type": "html",
@@ -5758,7 +5762,8 @@
         "default": "Other condition (specify):",
         "es": "Otra condición (especifique):"
        },
-       "visibleIf": "({panel.Q34f_Oth} notempty) and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'"
+       "visibleIf": "({panel.Q34f_Oth} notempty) and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'",
+       "isRequired": true
       },
       {
        "type": "radiogroup",
@@ -6362,7 +6367,8 @@
       "default": "Other condition (specify):",
       "es": "Otra condición (especifique):"
      },
-     "visibleIf": "{Q36_Oth} notempty"
+     "visibleIf": "{Q36_Oth} notempty",
+     "isRequired": true
     },
     {
      "type": "radiogroup",
