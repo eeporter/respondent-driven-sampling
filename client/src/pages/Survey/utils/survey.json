@@ -8596,7 +8596,7 @@
     }
    ],
    "navigationTitle": "Future Research",
-   "visibleIf": "{yc_screened_in} = true and ({location} notcontains \"Phone\")"
+   "visibleIf": "{yc_screened_in} = true and {yc_not_qualified} <> true and ({location} notcontains \"Phone\")"
   },
   {
    "name": "outro",

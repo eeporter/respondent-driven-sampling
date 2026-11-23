@@ -21,7 +21,13 @@ const CONSENT_PAGE = 'consent';
 // Ending early goes to the closing page: the usual outro, or the "does not
 // qualify" outro (no Visa card, no coupons) when it happens during the
 // pre-survey questions or no valid answer about where they stayed was given.
-export const END_EARLY_TARGET_PAGES = ['outro', 'outro_ineligible'];
+// Respondents who qualify see the Future Research page first (when it applies),
+// then the outro; those who don't qualify go straight to "does not qualify".
+export const END_EARLY_TARGET_PAGES = [
+	'yc_future_research',
+	'outro',
+	'outro_ineligible'
+];
 
 const targetPage = (survey: Model) =>
 	survey.visiblePages.find(p => END_EARLY_TARGET_PAGES.includes(p.name));
