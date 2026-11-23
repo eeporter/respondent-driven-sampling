@@ -1,6 +1,6 @@
 # LA County Youth Count 2027 hub sites (the 18 sites offered when choosing a site).
 # Import with: npm run location -- import src/scripts/la-locations.yaml
-# "SPA 3 - The Common Good" still needs its street address.
+# Addresses for The Common Good and Valley Oasis Lancaster approved by Emily 2026-11-20.
 
 - hubName: 'SPA 1 - Penny Lane Centers TAY Lancaster'
   hubType: ESTABLISHMENT
@@ -10,7 +10,7 @@
 - hubName: 'SPA 1 - Valley Oasis Lancaster'
   hubType: ESTABLISHMENT
   locationType: APPROXIMATE
-  address: '43434 Sahuayo St, Lancaster, CA 93535'
+  address: '1669 W Avenue J, Suite 202, Lancaster, CA 93534'
 
 - hubName: 'SPA 1 - Valley Oasis Thrift Shoppe'
   hubType: ESTABLISHMENT
@@ -40,7 +40,7 @@
 - hubName: 'SPA 3 - The Common Good'
   hubType: ESTABLISHMENT
   locationType: APPROXIMATE
-  address: 'Address to be confirmed (SPA 3 - The Common Good)'
+  address: '480 W Monterey Ave, Pomona, CA 91768'
 
 - hubName: 'SPA 4 - LA LGBT Center'
   hubType: ESTABLISHMENT
