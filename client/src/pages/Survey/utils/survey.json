@@ -942,8 +942,8 @@
      "type": "text",
      "name": "respondent_initials",
      "title": {
-      "default": "Enter the respondent's initials",
-      "es": "Ingrese las iniciales de la persona encuestada"
+      "default": "What are the initials of your first and last name?",
+      "es": "¿Cuáles son las iniciales de su nombre y apellido?"
      },
      "validators": [
       {
