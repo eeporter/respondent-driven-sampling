@@ -8671,6 +8671,29 @@
       }
      ],
      "isRequired": true
+    },
+    {
+     "type": "text",
+     "name": "phone",
+     "title": {
+      "default": "In the event that there are issues distributing your referral bonus to the provided email, please provide a phone number where we can reach you.",
+      "es": "En caso de que haya problemas para enviar su bono de referencia al correo electrónico proporcionado, por favor proporcione un número de teléfono donde podamos comunicarnos con usted."
+     },
+     "maskType": "pattern",
+     "maskSettings": {
+      "pattern": "(999) 999-9999"
+     },
+     "inputType": "tel",
+     "validators": [
+      {
+       "type": "regex",
+       "regex": "^\\d{10}$",
+       "text": {
+        "default": "Enter a 10-digit phone number, including the area code.",
+        "es": "Ingrese un número de teléfono de 10 dígitos, incluyendo el código de área."
+       }
+      }
+     ]
     }
    ],
    "navigationTitle": "Referral Gift Card Contact",
