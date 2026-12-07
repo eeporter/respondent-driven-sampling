@@ -8651,14 +8651,17 @@
     {
      "type": "html",
      "name": "referral_instruction",
-     "html": "<div style=\"background-color: #fff3cd; padding: 10px; margin: 10px 0;\"><strong>Instructions:</strong> Please read the following information out loud to the respondent. The gift cards will be sent via email. Gift cards are unable to be sent via SMS. If the participant doesn’t have an email where they can receive gift cards, they are encouraged to provide the email address of another trusted individual (e.g., their case manager or hub site staff member) who can receive the gift card on their behalf. The gift card can then be printed or transferred to the participant.</div><br /><p style=\"font-weight: bold;\">At the end of the survey, we will give you <u>referral coupons</u>. Please give them to other people you know experiencing homelessness. If they come and take our survey using your coupon, we will send you a <u>$5 gift card</u> for each completed referral. To receive these gift cards, we will need to collect your <u>email address</u>.</p>"
+     "html": {
+      "default": "<div style=\"background-color: #fff3cd; padding: 10px; margin: 10px 0;\"><strong>Instructions:</strong> Please read the following information out loud to the respondent. The gift cards will be sent via email. Gift cards are unable to be sent via SMS. If the participant doesn’t have an email where they can receive gift cards, they are encouraged to provide the email address of another trusted individual (e.g., their case manager or hub site staff member) who can receive the gift card on their behalf. The gift card can then be printed or transferred to the participant.</div><br /><p style=\"font-weight: bold;\">At the end of the survey, we will give you <u>referral coupons</u>. Please give them to other people you know experiencing homelessness. If they come and take our survey using your coupon, we will send you a <u>$5 gift card</u> for each completed referral. To receive these gift cards, we will need to collect your <u>email address</u>.</p>",
+      "es": "<div style=\"background-color: #fff3cd; padding: 10px; margin: 10px 0;\"><strong>Instructions:</strong> Please read the following information out loud to the respondent. The gift cards will be sent via email. Gift cards are unable to be sent via SMS. If the participant doesn’t have an email where they can receive gift cards, they are encouraged to provide the email address of another trusted individual (e.g., their case manager or hub site staff member) who can receive the gift card on their behalf. The gift card can then be printed or transferred to the participant.</div><br /><p style=\"font-weight: bold;\">Al final de la encuesta, le daremos <u>cupones de invitación</u>. Por favor, entrégueselos a otras personas sin hogar que conozca. Por cada persona que venga y complete nuestra encuesta usando uno de sus cupones, le enviaremos una <u>tarjeta de regalo de $5</u>. Para poder enviarle estas tarjetas de regalo, necesitaremos su <u>dirección de correo electrónico</u>.</p>"
+     }
     },
     {
      "type": "text",
      "name": "email",
      "title": {
       "default": "What is your email address?",
-      "es": "¿Cuál es su correo electrónico?"
+      "es": "¿Cuál es su dirección de correo electrónico?"
      },
      "inputType": "email",
      "validators": [
