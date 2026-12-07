@@ -948,14 +948,15 @@
      "validators": [
       {
        "type": "regex",
-       "regex": "^[A-Za-z]{1,4}$",
+       "regex": "^[A-Za-z]{2}$",
        "text": {
-        "default": "Enter the respondent's initials using letters only (up to 4 letters, for example, JD).",
-        "es": "Ingrese las iniciales de la persona encuestada usando solo letras (hasta 4 letras, por ejemplo, JD)."
+        "default": "Enter the respondent's 2 initials, letters only (for example, JD).",
+        "es": "Ingrese las 2 iniciales de la persona encuestada, solo letras (por ejemplo, JD)."
        }
       }
      ],
-     "isRequired": true
+     "isRequired": true,
+     "maxLength": 2
     }
    ],
    "navigationTitle": "Survey Validation",
