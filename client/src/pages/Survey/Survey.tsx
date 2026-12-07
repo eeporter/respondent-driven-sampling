@@ -19,7 +19,8 @@ import { SurveyDocument } from '@/types/Survey';
 
 import EndSurveyEarly, {
 	END_EARLY_TARGET_PAGES,
-	ENDED_EARLY_KEY
+	ENDED_EARLY_KEY,
+	ENDED_EARLY_PAGE_KEY
 } from './components/EndSurveyEarly';
 import SurveyPageNav from './components/SurveyPageNav';
 import {
@@ -176,18 +177,35 @@ const Survey = () => {
 			if (target > current)
 				recordSkippedAnswers(sender, options.oldCurrentPage);
 
-			// always allow going backwards, and allow the normal one-page-forward
-			// step (the Next button, which runs validation itself)
-			if (target <= current || target === current + 1) return;
+			// always allow going backwards
+			if (target <= current) return;
 
-			// "End survey early" jumps straight to the closing pages
+			// "End survey early" jumps straight to the closing pages, skipping the
+			// questions in between (it is recorded before the jump)
 			if (
 				sender.getValue(ENDED_EARLY_KEY) === true &&
+				sender.getValue(ENDED_EARLY_PAGE_KEY) ===
+					options.oldCurrentPage?.name &&
 				END_EARLY_TARGET_PAGES.includes(
 					options.newCurrentPage?.name ?? ''
 				)
 			)
 				return;
+
+			// Moving forward by any route - Next, the page list or the browser's
+			// forward button - must not skip this page's required answers (for
+			// example "Other (describe)" left empty after going back to change an
+			// answer). Next has already validated, so this only catches the others.
+			if (sender.currentPage?.hasErrors(true, true)) {
+				options.allow = false;
+				toast(
+					'Please answer the required questions on this page first.'
+				);
+				return;
+			}
+
+			// the normal one-page-forward step
+			if (target === current + 1) return;
 
 			// allow forward navigation only to somewhere already visited
 			if (!visitedPages.has(target)) {
