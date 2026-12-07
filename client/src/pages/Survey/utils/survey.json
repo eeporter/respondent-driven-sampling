@@ -8680,7 +8680,7 @@
      "name": "phone",
      "title": {
       "default": "In the event that there are issues distributing your referral bonus to the provided email, please provide a phone number where we can reach you.",
-      "es": "En caso de que haya problemas para enviar su bono de referencia al correo electrónico proporcionado, por favor proporcione un número de teléfono donde podamos comunicarnos con usted."
+      "es": "En caso de que tengamos problemas para enviarle su tarjeta de regalo por referidos al correo electrónico que nos proporcionó, por favor indique un número de teléfono donde podamos comunicarnos con usted."
      },
      "maskType": "pattern",
      "maskSettings": {
