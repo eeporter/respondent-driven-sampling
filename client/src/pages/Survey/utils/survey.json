@@ -109,7 +109,7 @@
      "isRequired": true,
      "title": {
       "default": "Do you consent to participate in this study?",
-      "es": "¿Acepta participar en este estudio?"
+      "es": "¿Da su consentimiento para participar en esta encuesta?"
      },
      "choices": [
       {
