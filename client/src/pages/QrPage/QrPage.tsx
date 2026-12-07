@@ -19,10 +19,23 @@ const COUPON_SCRIPT = [
 	"REMEMBER, THESE COUPONS ARE ONLY FOR YOUTH UNDER 25 WHO ARE CURRENTLY UNHOUSED. IF SOMEONE DOESN'T MEET THESE REQUIREMENTS, THEY MAY NOT BE ABLE TO TAKE THE SURVEY."
 ];
 
+// Spanish version, for surveys taken in Spanish.
+const COUPON_SCRIPT_ES = [
+	'AHORA TE VOY A DAR TRES CUPONES DE INVITACIÓN. PUEDES COMPARTIRLOS CON OTRAS PERSONAS JÓVENES QUE CONOZCAS PERSONALMENTE, QUE TENGAN MENOS DE 25 AÑOS Y QUE ACTUALMENTE ESTÉN PASANDO POR UNA SITUACIÓN DE FALTA DE VIVIENDA, PARA QUE TAMBIÉN PUEDAN PARTICIPAR EN LA ENCUESTA. POR FAVOR, DÁSELOS SOLO A PERSONAS CON LAS QUE HAYAS HABLADO O QUE HAYAS VISTO EN LOS ÚLTIMOS 3 MESES Y QUE CREAS QUE ESTARÍAN DISPUESTAS A IR A UN CENTRO (HUB) PARA COMPLETAR LA ENCUESTA.',
+	'CADA CUPÓN SOLO SE PUEDE USAR UNA VEZ. RECUÉRDALES QUE LLEVEN EL CUPÓN CUANDO VAYAN AL CENTRO (HUB) Y QUE LE TOMEN UNA FOTO, ASEGURÁNDOSE DE QUE EL CÓDIGO QR SE VEA CLARAMENTE, POR SI EL CUPÓN SE LLEGARA A PERDER.',
+	'SI ALGUNA PERSONA QUE REFIERAS VA A UN CENTRO (HUB) Y COMPLETA LA ENCUESTA, PODRÍAS RECIBIR UN BONO DE $5 POR CADA PERSONA QUE REFIERAS. ESTE BONO SE TE ENVIARÁ ELECTRÓNICAMENTE POR MENSAJE DE TEXTO O CORREO ELECTRÓNICO.',
+	'RECUERDA QUE ESTOS CUPONES SON SOLO PARA PERSONAS JÓVENES MENORES DE 25 AÑOS QUE ACTUALMENTE ESTÉN SIN VIVIENDA. SI ALGUIEN NO CUMPLE CON ESTOS REQUISITOS, ES POSIBLE QUE NO PUEDA PARTICIPAR EN LA ENCUESTA.'
+];
+
 export default function QrPage() {
 	const navigate = useNavigate();
 	const { surveyData } = useSurveyStore();
 	const childSurveyCodes = surveyData?.childSurveyCodes ?? [];
+	// The script is read in the language the survey was taken in.
+	const couponScript =
+		surveyData?.responses?.survey_language === 'es'
+			? COUPON_SCRIPT_ES
+			: COUPON_SCRIPT;
 	const qrRefs = useRef<(HTMLDivElement | null)[]>([]);
 	const { surveyService } = useApi();
 	const objectId = surveyData?.objectId ?? null;
@@ -58,7 +71,7 @@ export default function QrPage() {
 							<strong>Interviewer:</strong> Read this out loud to
 							the participant.
 						</p>
-						{COUPON_SCRIPT.map(paragraph => (
+						{couponScript.map(paragraph => (
 							<p key={paragraph.slice(0, 24)}>
 								<strong>{paragraph}</strong>
 							</p>
