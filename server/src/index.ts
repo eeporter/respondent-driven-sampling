@@ -60,7 +60,13 @@ app.use(
 				scriptSrc: ["'self'"],
 				objectSrc: ["'none'"],
 				imgSrc: ["'self'", 'data:'],
-				styleSrc: ["'self'", "'unsafe-inline'"]
+				// SurveyJS's stylesheet loads its font from Google Fonts
+				styleSrc: [
+					"'self'",
+					"'unsafe-inline'",
+					'https://fonts.googleapis.com'
+				],
+				fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com']
 			}
 		},
 		frameguard: { action: 'deny' },
