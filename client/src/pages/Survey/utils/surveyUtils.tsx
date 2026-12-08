@@ -65,6 +65,12 @@ export const initializeSurvey = (
 
 	const survey = new Model(surveyJson);
 
+	// Never clear answers to questions that are hidden when the survey
+	// completes. SurveyJS defaults to clearing them ("onComplete"), which lost
+	// network follow-up data in Contra Costa. Set here, not only in
+	// survey.json, so any site's survey file keeps every answer.
+	survey.clearInvisibleValues = 'none';
+
 	// Apply custom theme
 	survey.applyTheme(themeJson);
 

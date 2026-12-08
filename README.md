@@ -1,3 +1,23 @@
+# RDS App: Houston, TX
+
+The `houston-tx` branch holds the Houston, Texas deployment of the RDS App, for the University of Houston team's 2027 Point-in-Time count. It is based on the open-source [RDS App](https://github.com/SSDALab/respondent-driven-sampling) and carries the Houston changes on top of it.
+
+> **No data or credentials belong in this repository.** Survey responses, participant details, phone numbers, generated coupons and seeds, gift-card lists, SMS logs and `.env` files stay out of git.
+
+### What differs from the base app
+
+- **Survey:** the 2027 Houston PIT RDS draft survey (`client/src/pages/Survey/utils/survey.json`). A few field and page names were changed so the app's features work: the site question is `location`, the name/initial question is split into `first_two_letters_fname` and `first_two_letters_lname`, date of birth is `date_of_birth`, gift-card contact fields are `email` and `phone`, page names match the edit screens (`volunteer-pre-screen`, `survey-validation`, `giftCards`, `giftCards2`, `end_page`), and names with spaces now use underscores.
+- **Base-app fixes included:** the QA security fixes and vulnerable-package updates (PR #1), answers to hidden questions are never cleared when a survey finishes (set in code, so it holds for any survey file), and reaching the coupon screen counts as a submitted survey.
+- **Hosting:** its own database, separate from every other site, so Houston logins cannot reach other sites' data. Partners get read-only database logins. Twilio Verify is the Houston team's own account.
+
+### Branches
+
+- `houston-tx`: the Houston app. Only Houston work is committed here.
+- `main`: the shared base app. Fixes that apply to every site land on `main` and are merged into this branch.
+- Sibling site branches: `grant-county-wa`, `la-county-ca`, `contra-costa-ca`.
+
+---
+
 <!-- Zenodo badge links to the concept DOI (stable across releases). -->
 [![ssec](https://img.shields.io/badge/SSEC-Project-purple?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAOCAQAAABedl5ZAAAACXBIWXMAAAHKAAABygHMtnUxAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAMNJREFUGBltwcEqwwEcAOAfc1F2sNsOTqSlNUopSv5jW1YzHHYY/6YtLa1Jy4mbl3Bz8QIeyKM4fMaUxr4vZnEpjWnmLMSYCysxTcddhF25+EvJia5hhCudULAePyRalvUteXIfBgYxJufRuaKuprKsbDjVUrUj40FNQ11PTzEmrCmrevPhRcVQai8m1PRVvOPZgX2JttWYsGhD3atbHWcyUqX4oqDtJkJiJHUYv+R1JbaNHJmP/+Q1HLu2GbNoSm3Ft0+Y1YMdPSTSwQAAAABJRU5ErkJggg==&style=plastic)](https://escience.washington.edu/software-engineering/ssec/)
 [![DOI](https://zenodo.org/badge/1016172754.svg)](https://doi.org/10.5281/zenodo.19393410)
