@@ -8,6 +8,8 @@ The `houston-tx` branch holds the Houston, Texas deployment of the RDS App, for 
 
 - **Survey:** the 2027 Houston PIT RDS draft survey (`client/src/pages/Survey/utils/survey.json`). A few field and page names were changed so the app's features work: the site question is `location`, the name/initial question is split into `first_two_letters_fname` and `first_two_letters_lname`, date of birth is `date_of_birth`, gift-card contact fields are `email` and `phone`, page names match the edit screens (`volunteer-pre-screen`, `survey-validation`, `giftCards`, `giftCards2`, `end_page`), and names with spaces now use underscores.
 - **Base-app fixes included:** the QA security fixes and vulnerable-package updates (PR #1), answers to hidden questions are never cleared when a survey finishes (set in code, so it holds for any survey file), and reaching the coupon screen counts as a submitted survey.
+- **Survey sites:** `server/src/scripts/locations.yaml` holds three placeholder sites until the UH team sends the real list.
+- **Test vs production:** test site `hou-rds-test.azurewebsites.net`, production `hou-rds.azurewebsites.net` (built to match test, not live). Every page of any non-production host shows a TEST SITE banner (`client/src/utils/environment.ts`).
 - **Hosting:** its own database, separate from every other site, so Houston logins cannot reach other sites' data. Partners get read-only database logins. Twilio Verify is the Houston team's own account.
 
 ### Branches
