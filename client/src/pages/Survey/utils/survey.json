@@ -1130,7 +1130,11 @@
      "name": "non_family_network",
      "title": {
       "default": "People you know",
-      "es": "Personas que conoce"
+      "es": "People you know"
+     },
+     "noEntriesText": {
+      "default": "No entries yet.\nClick the button below to add a new entry.",
+      "es": "No entries yet.\nClick the button below to add a new entry."
      },
      "panelCount": 0,
      "minPanelCount": 0,
