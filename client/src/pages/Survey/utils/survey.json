@@ -2000,7 +2000,7 @@
      "name": "Q22_Car_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the car?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu auto o camioneta?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su auto o camioneta?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
@@ -2075,7 +2075,7 @@
      "name": "Q22_Van_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the van or SUV?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu van o SUV?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su van o SUV?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
@@ -2150,7 +2150,7 @@
      "name": "Q22_RV_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the RV or camper?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu RV o camper?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su RV o camper?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
@@ -2225,7 +2225,7 @@
      "name": "Q22_Tent_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the tent?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu casa de campar?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su casa de campar?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
@@ -2300,7 +2300,7 @@
      "name": "Q22_MSh_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the makeshift shelter?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu refugio provisional?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su refugio provisional?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
