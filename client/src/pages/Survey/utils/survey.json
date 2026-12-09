@@ -184,7 +184,7 @@
      "name": "Q2",
      "title": {
       "default": "Where have you spent MOST of your nights in the last 30 days?",
-      "es": "2. ¿Dónde ha pasado la mayoría de las últimas 30 noches?"
+      "es": "¿Dónde ha pasado la MAYOR PARTE de sus noches en los últimos 30 días?"
      },
      "description": "Wait for response, then select choice closest to their answer. If asked to clarify, ask \"Have you spent more than two weeks out of the past month in the same place? If so, where was that?\"",
      "choices": [
