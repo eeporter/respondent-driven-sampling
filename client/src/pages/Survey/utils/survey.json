@@ -1990,7 +1990,7 @@
        "value": "Yes",
        "text": {
         "default": "Car?",
-        "es": "¿Coche?"
+        "es": "¿Auto o camioneta?"
        }
       }
      ]
@@ -2000,7 +2000,7 @@
      "name": "Q22_Car_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the car?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu coche?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en tu auto o camioneta?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
