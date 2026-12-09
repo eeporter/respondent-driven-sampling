@@ -186,7 +186,10 @@
       "default": "Where have you spent MOST of your nights in the last 30 days?",
       "es": "¿Dónde ha pasado la MAYOR PARTE de sus noches en los últimos 30 días?"
      },
-     "description": "Wait for response, then select choice closest to their answer. If asked to clarify, ask \"Have you spent more than two weeks out of the past month in the same place? If so, where was that?\"",
+     "description": {
+      "default": "Wait for response, then select choice closest to their answer. If asked to clarify, ask \"Have you spent more than two weeks out of the past month in the same place? If so, where was that?\"",
+      "es": "Wait for response, then select choice closest to their answer. If asked to clarify, ask \"¿Ha pasado más de dos semanas durante el mes pasado en el mismo lugar? De ser así, ¿dónde ha sido?\""
+     },
      "choices": [
       {
        "value": "Your own apartment or home",
