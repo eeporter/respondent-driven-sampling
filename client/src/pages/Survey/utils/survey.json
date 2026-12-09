@@ -437,7 +437,7 @@
      "name": "Q3",
      "title": {
       "default": "You told me where you had spent the most nights in the past 30 days. Where did you spend last night?",
-      "es": "3. Me compartió donde pasó la mayoría de las noches en los últimos 30 días. ¿Dónde pasó la última noche?"
+      "es": "Me compartió dónde pasó la mayor cantidad de noches en los últimos 30 días. ¿Dónde pasó anoche?"
      },
      "description": "Wait for response, then select choice closest to their answer.",
      "choices": [
