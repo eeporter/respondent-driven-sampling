@@ -57,12 +57,12 @@
   locationType: APPROXIMATE
   address: '442 Crocker St., Los Angeles, CA 90013'
 
-- hubName: 'SPA 5 - Safe Place for Youth (Pomona)'
+- hubName: 'SPA 5 - Safe Place for Youth (Venice)'
   hubType: ESTABLISHMENT
   locationType: APPROXIMATE
   address: '2471 Lincoln Blvd., Suite 101, Venice, CA 90291'
 
-- hubName: 'SPA 6 - Ruth''s Place (CRCD) (South LA)'
+- hubName: 'SPA 6 - Ruth''s Place CRCD (South LA)'
   hubType: ESTABLISHMENT
   locationType: APPROXIMATE
   address: '4775 S. Broadway, Los Angeles, CA 90037'
