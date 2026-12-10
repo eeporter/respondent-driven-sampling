@@ -67,6 +67,32 @@ export async function generateUniqueSurveyCode(): Promise<string> {
 }
 
 /**
+ * Generates a unique seed code that shows which LA Service Planning Area (SPA)
+ * the coupon was handed out in: "S", the SPA number, then 6 random hexadecimal
+ * characters (e.g. "S3A9F21C"). Referral codes are pure hexadecimal, so a code
+ * starting with "S" is always an SPA seed.
+ * @param spa - SPA number, 1 to 8
+ */
+export async function generateUniqueSpaSeedCode(spa: number): Promise<string> {
+	if (!Number.isInteger(spa) || spa < 1 || spa > 9) {
+		throw new Error(`SPA must be a whole number from 1 to 9, got ${spa}`);
+	}
+	for (let retries = 0; retries < 5; retries++) {
+		const code = `S${spa}${randomBytes(3).toString('hex').toUpperCase()}`;
+		if (await isUniqueSurveyCode(code)) {
+			return code;
+		}
+	}
+	throw errors.SURVEY_CODE_GENERATION_ERROR;
+}
+
+/** The SPA number encoded in an SPA seed code ("S3A9F21C" -> 3), or null for any other code. */
+export function spaFromSurveyCode(code: string): number | null {
+	const match = /^S([1-9])[0-9A-F]{6}$/i.exec(code);
+	return match ? Number(match[1]) : null;
+}
+
+/**
  * Checks if a survey code is unique within the database by verifying it doesn't exist
  * as a main survey code, parent survey code, or child survey code in any existing survey
  * or as a seed code in any existing seed

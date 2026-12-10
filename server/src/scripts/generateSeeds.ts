@@ -5,6 +5,12 @@
  * Example: npm run generate-seeds -- "Main Hub" 10
  * Example: npm run generate-seeds -- 507f1f77bcf86cd799439011 10
  *
+ * LA seeds by Service Planning Area (SPA): codes start with "S" + the SPA number
+ * (e.g. S3A9F21C), the SPA is saved on each seed, the seed's home site is the first
+ * active hub named "SPA <n> - ...", and each SPA gets its own PDF labelled "Seed - SPA <n>".
+ * Usage: npm run generate-seeds -- --spa <n> <count>
+ * Usage: npm run generate-seeds -- --spa-counts "1=80,2=40,3=30"
+ *
  * `generate-seeds` reads server/.env; `generate-seeds:test` reads server/.env.test.
  * Coupon text comes from coupon-templates/, chosen by COUPON_TEMPLATE (see couponTemplate.ts).
  */
@@ -18,7 +24,10 @@ import QRCode from 'qrcode';
 import connectDB from '@/database';
 import Location from '@/database/location/mongoose/location.model';
 import Seed, { ISeed } from '@/database/seed/mongoose/seed.model';
-import { generateUniqueSurveyCode } from '@/database/survey/survey.controller';
+import {
+	generateUniqueSpaSeedCode,
+	generateUniqueSurveyCode
+} from '@/database/survey/survey.controller';
 
 import { assertPdfTemplate, renderPdfCoupons } from './couponPdf';
 import {
@@ -120,7 +129,8 @@ async function addQRCodePage(
 async function generatePDF(
 	seeds: ISeed[],
 	locationName: string,
-	couponTemplate: LoadedCouponTemplate
+	couponTemplate: LoadedCouponTemplate,
+	label?: string
 ): Promise<void> {
 	const outputDir = createOutputDirectory();
 	const filepath = generateTimestampFilename(locationName, outputDir);
@@ -129,7 +139,11 @@ async function generatePDF(
 		const codes = seeds.map(seed => seed.surveyCode);
 		fs.writeFileSync(
 			filepath,
-			await renderPdfCoupons(couponTemplate, codes)
+			await renderPdfCoupons(
+				couponTemplate,
+				codes,
+				codes.map(() => label ?? null)
+			)
 		);
 		console.log(`\n✓ PDF generated: ${filepath}`);
 		console.log(
@@ -204,13 +218,15 @@ async function createSeed(
 	surveyCode: string,
 	locationId: mongoose.Types.ObjectId,
 	index: number,
-	total: number
+	total: number,
+	spa?: number
 ): Promise<ISeed> {
 	try {
 		const seed = await Seed.create({
 			surveyCode,
 			locationObjectId: locationId,
-			isFallback: false
+			isFallback: false,
+			...(spa !== undefined && { spa })
 		});
 
 		console.log(
@@ -228,14 +244,18 @@ async function createSeed(
 
 async function generateSeedsForLocation(
 	location: { _id: mongoose.Types.ObjectId; hubName: string },
-	count: number
+	count: number,
+	spa?: number
 ): Promise<ISeed[]> {
 	console.log(`Generating ${count} seed(s)...\n`);
 	const createdSeeds: ISeed[] = [];
 
 	for (let i = 0; i < count; i++) {
-		const surveyCode = await generateUniqueSurveyCode();
-		const seed = await createSeed(surveyCode, location._id, i, count);
+		const surveyCode =
+			spa === undefined
+				? await generateUniqueSurveyCode()
+				: await generateUniqueSpaSeedCode(spa);
+		const seed = await createSeed(surveyCode, location._id, i, count, spa);
 		createdSeeds.push(seed);
 	}
 
@@ -252,10 +272,24 @@ function printSeedsSummary(seeds: ISeed[], locationName: string): void {
 	});
 }
 
-async function generateSeeds(
-	locationIdentifier: string,
-	count: number
-): Promise<void> {
+/** First active hub in an SPA, by name: "SPA 3 - ..." */
+async function findSpaHub(spa: number) {
+	const hubs = await Location.find({
+		hubName: new RegExp(`^SPA ${spa} - `),
+		retired: { $ne: true }
+	}).sort({ hubName: 1 });
+	if (hubs.length === 0) {
+		throw new Error(`No active hub named "SPA ${spa} - ..." found`);
+	}
+	return hubs[0];
+}
+
+/** What to make seeds for: one survey site, or counts per SPA. */
+type SeedTarget =
+	| { kind: 'location'; identifier: string; count: number }
+	| { kind: 'spa'; counts: Map<number, number> };
+
+async function generateSeeds(target: SeedTarget): Promise<void> {
 	try {
 		// Check the coupon template before creating any seeds, so a bad template
 		// cannot leave seeds in the database without a printable PDF.
@@ -270,13 +304,42 @@ async function generateSeeds(
 		await connectDB();
 		console.log(`Connected to database "${process.env.MONGO_DB_NAME}" ✓\n`);
 
-		const location = await findLocationByIdentifier(locationIdentifier);
-		const createdSeeds = await generateSeedsForLocation(location, count);
+		if (target.kind === 'location') {
+			const location = await findLocationByIdentifier(target.identifier);
+			const createdSeeds = await generateSeedsForLocation(
+				location,
+				target.count
+			);
 
-		printSeedsSummary(createdSeeds, location.hubName);
+			printSeedsSummary(createdSeeds, location.hubName);
 
-		console.log('\n📄 Generating PDF with QR codes...');
-		await generatePDF(createdSeeds, location.hubName, couponTemplate);
+			console.log('\n📄 Generating PDF with QR codes...');
+			await generatePDF(createdSeeds, location.hubName, couponTemplate);
+			return;
+		}
+
+		// Find every SPA's hub first, so a missing one stops the run before any seeds exist
+		const batches = [];
+		for (const [spa, count] of target.counts) {
+			batches.push({ spa, count, hub: await findSpaHub(spa) });
+		}
+		for (const { spa, count, hub } of batches) {
+			console.log(
+				`\n== SPA ${spa}: ${count} seed(s), home site "${hub.hubName}" ==`
+			);
+			const createdSeeds = await generateSeedsForLocation(
+				hub,
+				count,
+				spa
+			);
+			printSeedsSummary(createdSeeds, `SPA ${spa}`);
+			await generatePDF(
+				createdSeeds,
+				`spa-${spa}`,
+				couponTemplate,
+				`Seed - SPA ${spa}`
+			);
+		}
 	} catch (error) {
 		console.error(
 			'\n✗ Error:',
@@ -290,27 +353,56 @@ async function generateSeeds(
 	}
 }
 
-// Parse command line arguments
-const args = process.argv.slice(2);
+const USAGE = [
+	'Usage: npm run generate-seeds -- <hubName|objectId> <count>',
+	'       npm run generate-seeds -- --spa <n> <count>',
+	'       npm run generate-seeds -- --spa-counts "1=80,2=40,3=30"',
+	'Example: npm run generate-seeds -- "Main Hub" 10'
+].join('\n');
 
-if (args.length !== 2) {
-	console.error(
-		'Usage: npm run generate-seeds -- <hubName|objectId> <count>'
-	);
-	console.error('Example: npm run generate-seeds -- "Main Hub" 10');
-	console.error(
-		'Example: npm run generate-seeds -- 507f1f77bcf86cd799439011 10'
-	);
+function fail(message: string): never {
+	console.error(`Error: ${message}\n\n${USAGE}`);
 	process.exit(1);
 }
 
-const [locationIdentifier, countStr] = args;
-const count = parseInt(countStr, 10);
-
-if (isNaN(count) || count <= 0) {
-	console.error('Error: count must be a positive number');
-	process.exit(1);
+function positiveInt(value: string | undefined, what: string): number {
+	const n = Number(value);
+	if (!Number.isInteger(n) || n <= 0)
+		fail(`${what} must be a positive whole number`);
+	return n;
 }
 
-// Run the script
-generateSeeds(locationIdentifier, count);
+/** Read the command line into what to seed. */
+function parseSeedArgs(args: string[]): SeedTarget {
+	if (args[0] === '--spa') {
+		if (args.length !== 3) fail('--spa needs an SPA number and a count');
+		const spa = positiveInt(args[1], 'SPA');
+		if (spa > 9) fail('SPA must be 1 to 9');
+		return {
+			kind: 'spa',
+			counts: new Map([[spa, positiveInt(args[2], 'count')]])
+		};
+	}
+	if (args[0] === '--spa-counts') {
+		if (args.length !== 2)
+			fail('--spa-counts needs one list like "1=80,2=40"');
+		const counts = new Map<number, number>();
+		for (const pair of args[1].split(',')) {
+			const [spaStr, countStr] = pair.split('=').map(part => part.trim());
+			const spa = positiveInt(spaStr, 'SPA');
+			if (spa > 9) fail('SPA must be 1 to 9');
+			if (counts.has(spa)) fail(`SPA ${spa} is listed twice`);
+			counts.set(spa, positiveInt(countStr, `count for SPA ${spa}`));
+		}
+		return { kind: 'spa', counts };
+	}
+	if (args.length !== 2 || args[0].startsWith('--'))
+		fail('give one survey site and a count');
+	return {
+		kind: 'location',
+		identifier: args[0],
+		count: positiveInt(args[1], 'count')
+	};
+}
+
+generateSeeds(parseSeedArgs(process.argv.slice(2)));

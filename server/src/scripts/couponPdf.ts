@@ -3,10 +3,11 @@
  *
  * Every page of the template is copied once per coupon. For seeds, each page's
  * `qrBoxes` get that seed's QR code with the code printed underneath; blank
- * coupons leave the boxes empty for a sticker.
+ * coupons leave the boxes empty for a sticker. A box with `rotate: 90` is for a
+ * design printed sideways: its QR code and text read from bottom to top.
  */
 import fs from 'fs';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { degrees, PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import QRCode from 'qrcode';
 
 import { LoadedCouponTemplate, QrBox } from './couponTemplate';
@@ -48,7 +49,12 @@ export async function assertPdfTemplate(
 				`Coupon template "${loaded.name}" qrBoxes[${i}] falls outside its ${width}x${height}pt page`
 			);
 		}
-		if (qrSizeFor(box) < 36) {
+		if (box.rotate !== undefined && box.rotate !== 0 && box.rotate !== 90) {
+			throw new Error(
+				`Coupon template "${loaded.name}" qrBoxes[${i}] rotate must be 0 or 90`
+			);
+		}
+		if (qrSizeFor(box, 2) < 36) {
 			throw new Error(
 				`Coupon template "${loaded.name}" qrBoxes[${i}] is too small for a scannable QR code`
 			);
@@ -59,10 +65,13 @@ export async function assertPdfTemplate(
 /**
  * Build one PDF containing a full copy of the template per coupon.
  * @param codes - One survey code per coupon, or null for a blank coupon.
+ * @param labels - Optional second line printed under each code (e.g. "Seed - SPA 3"),
+ *   matched to codes by position.
  */
 export async function renderPdfCoupons(
 	loaded: LoadedCouponTemplate,
-	codes: (string | null)[]
+	codes: (string | null)[],
+	labels: (string | null)[] = []
 ): Promise<Uint8Array> {
 	const template = await loadTemplatePdf(loaded);
 	const output = await PDFDocument.create();
@@ -70,12 +79,13 @@ export async function renderPdfCoupons(
 	const pageIndices = template.getPageIndices();
 	const boxes = loaded.template.qrBoxes ?? [];
 
-	for (const code of codes) {
+	for (const [index, code] of codes.entries()) {
 		const pages = await output.copyPages(template, pageIndices);
 		pages.forEach(page => output.addPage(page));
 		if (code === null) {
 			continue;
 		}
+		const label = labels[index] ?? null;
 
 		const qrPng = await output.embedPng(
 			await QRCode.toBuffer(code, {
@@ -89,25 +99,41 @@ export async function renderPdfCoupons(
 		for (const box of boxes) {
 			const page = pages[box.page - 1];
 			const pageHeight = page.getHeight();
-			const qrSize = qrSizeFor(box);
-			const codeWidth = font.widthOfTextAtSize(code, CODE_FONT_SIZE);
-			const blockHeight = qrSize + CODE_GAP + CODE_FONT_SIZE;
+			const rotated = box.rotate === 90;
+			const lines = label ? [code, label] : [code];
+			const qrSize = qrSizeFor(box, lines.length);
+			// Lay the block out in the box's reading frame: u runs along the
+			// text, v runs down the lines. For rotate 90 the text reads bottom
+			// to top, so u points up the page and v points right.
+			const frameWidth = rotated ? box.height : box.width;
+			const frameHeight = rotated ? box.width : box.height;
+			const blockHeight =
+				qrSize + lines.length * (CODE_GAP + CODE_FONT_SIZE);
+			const top = (frameHeight - blockHeight) / 2;
+			const toPdf = (u: number, v: number) =>
+				rotated
+					? { x: box.x + v, y: pageHeight - (box.y + box.height - u) }
+					: { x: box.x + u, y: pageHeight - (box.y + v) };
+			const rotate = degrees(rotated ? 90 : 0);
 
-			// YAML boxes are measured from the top; pdf-lib draws from the bottom
-			const blockTop =
-				pageHeight - box.y - (box.height - blockHeight) / 2;
 			page.drawImage(qrPng, {
-				x: box.x + (box.width - qrSize) / 2,
-				y: blockTop - qrSize,
+				...toPdf((frameWidth - qrSize) / 2, top + qrSize),
 				width: qrSize,
-				height: qrSize
+				height: qrSize,
+				rotate
 			});
-			page.drawText(code, {
-				x: box.x + (box.width - codeWidth) / 2,
-				y: blockTop - blockHeight,
-				size: CODE_FONT_SIZE,
-				font,
-				color: rgb(0, 0, 0)
+			lines.forEach((text, line) => {
+				const width = font.widthOfTextAtSize(text, CODE_FONT_SIZE);
+				page.drawText(text, {
+					...toPdf(
+						(frameWidth - width) / 2,
+						top + qrSize + (line + 1) * (CODE_GAP + CODE_FONT_SIZE)
+					),
+					size: CODE_FONT_SIZE,
+					font,
+					color: rgb(0, 0, 0),
+					rotate
+				});
 			});
 		}
 	}
@@ -115,11 +141,13 @@ export async function renderPdfCoupons(
 	return output.save();
 }
 
-/** Largest square QR that fits in the box above the code text. */
-function qrSizeFor(box: QrBox): number {
+/** Largest square QR that fits in the box above the text lines. */
+function qrSizeFor(box: QrBox, textLines = 1): number {
+	const across = box.rotate === 90 ? box.height : box.width;
+	const down = box.rotate === 90 ? box.width : box.height;
 	return Math.min(
-		box.width - BOX_PADDING * 2,
-		box.height - BOX_PADDING * 2 - CODE_GAP - CODE_FONT_SIZE
+		across - BOX_PADDING * 2,
+		down - BOX_PADDING * 2 - textLines * (CODE_GAP + CODE_FONT_SIZE)
 	);
 }
 

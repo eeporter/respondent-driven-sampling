@@ -24,6 +24,8 @@ export interface QrBox {
 	y: number;
 	width: number;
 	height: number;
+	/** 90 when the design is printed sideways and its text reads bottom to top. */
+	rotate?: number;
 }
 
 /** Shape of a YAML coupon template file (e.g. coupon-templates/king-county.yaml). */

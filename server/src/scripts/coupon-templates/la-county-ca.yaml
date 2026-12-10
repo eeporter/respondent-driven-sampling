@@ -1,19 +1,17 @@
-# Los Angeles County CA coupon. Select with COUPON_TEMPLATE=la-county-ca.
-# Draft: every TODO below must be filled in from LA's materials. Until then pages
-# are stamped DRAFT. To switch to a designed PDF later, see grant-county-wa.yaml in
-# the grant-county-wa branch for the `pdf:` + `qrBoxes:` form.
-title: 'TODO: coupon title'
-intro:
-    before: 'TODO: intro sentence before the gift card amount, e.g. "Bring this coupon to one of the locations below to complete a survey and receive a "'
-    highlight: 'TODO: amount'
-    after: ' Gift Card.'
-notes:
-    - 'TODO: accessibility / parking / pets notes'
-locations:
-    - name: 'TODO: hub name'
-      address: 'TODO: hub address, Los Angeles, CA'
-      schedule:
-          - 'TODO: interview dates'
-          - 'TODO: interview hours'
-contact: 'TODO: contact phone number'
-logo: 'assets/logo.png'
+# Los Angeles County CA coupon (Youth Count 2027). Select with COUPON_TEMPLATE=la-county-ca.
+#
+# Designed by the Youth Count team ("YC27 Coupon Horizontal -Final", updated 2026-12-09):
+# page 1 is the fold-out coupon (printed sideways), page 2 the hub-site map and hours.
+# Each seed prints both pages, with its QR code, code and SPA label in the
+# "Your unique code" box. The design is sideways, so the box uses rotate: 90 and
+# its text reads bottom to top like the rest of that panel.
+#
+# la-county-ca.pdf is NOT in git (it carries the transportation QR code; the repo is
+# public). Copy it into this folder from the project's files before generating seeds.
+#
+# To change the design: replace la-county-ca.pdf, then RE-MEASURE the box if it moved.
+# Positions are in points (1/72 in) from the top-left of the page, measured just
+# inside the box outline.
+pdf: 'coupon-templates/la-county-ca.pdf'
+qrBoxes:
+    - { page: 1, x: 553.5, y: 84.5, width: 140.0, height: 143.0, rotate: 90 } # Your unique code

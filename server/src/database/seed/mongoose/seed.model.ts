@@ -15,6 +15,8 @@ const seedSchema = new Schema(
 			required: true,
 			immutable: true
 		},
+		// LA: Service Planning Area (1-8) the seed coupon is handed out in; also encoded in surveyCode (S<spa>xxxxxx)
+		spa: { type: Number, immutable: true },
 		isFallback: { type: Boolean, default: false, immutable: true } // If true, was a fallback code generated in app after survey code validation failed
 	},
 	{

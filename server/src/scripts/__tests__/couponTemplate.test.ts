@@ -71,11 +71,12 @@ describe('bundled templates', () => {
 		expect(() => assertCouponFits(loaded, 165)).not.toThrow();
 	});
 
-	it('la-county-ca is a text draft until LA fills in its TODOs', () => {
+	it('la-county-ca uses the designed coupon PDF with a sideways code box', () => {
 		const loaded = loadCouponTemplate('la-county-ca', scriptsDir);
-		expect(loaded.pdfPath).toBeNull();
-		expect(loaded.placeholders.length).toBeGreaterThan(0);
-		expect(() => assertCouponFits(loaded, 165)).not.toThrow();
+		expect(loaded.pdfPath).toMatch(/la-county-ca\.pdf$/);
+		expect(loaded.template.qrBoxes).toEqual([
+			expect.objectContaining({ page: 1, rotate: 90 })
+		]);
 	});
 
 	it('names the available templates when one is missing', () => {
