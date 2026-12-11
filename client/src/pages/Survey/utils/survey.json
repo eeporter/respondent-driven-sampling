@@ -1983,7 +1983,7 @@
      "name": "Q21_Car",
      "title": {
       "default": "Have you lived in a",
-      "es": "Has vivido en:"
+      "es": "Ha vivido en:"
      },
      "choices": [
       {
@@ -2058,7 +2058,7 @@
      "name": "Q21_Van",
      "title": {
       "default": "Have you lived in a",
-      "es": "Has vivido en:"
+      "es": "Ha vivido en:"
      },
      "choices": [
       {
@@ -2133,7 +2133,7 @@
      "name": "Q21_RV",
      "title": {
       "default": "Have you lived in an",
-      "es": "Has vivido en:"
+      "es": "Ha vivido en:"
      },
      "choices": [
       {
@@ -2208,14 +2208,14 @@
      "name": "Q21_Tent",
      "title": {
       "default": "Have you lived in a",
-      "es": "Has vivido en:"
+      "es": "Ha vivido en:"
      },
      "choices": [
       {
        "value": "Yes",
        "text": {
         "default": "Tent?",
-        "es": "¿Casa de campar?"
+        "es": "¿Casa de campaña?"
        }
       }
      ]
@@ -2225,7 +2225,7 @@
      "name": "Q22_Tent_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the tent?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su casa de campar?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su casa de campaña?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
@@ -2283,7 +2283,7 @@
      "name": "Q21_MSh",
      "title": {
       "default": "Have you lived in a",
-      "es": "Has vivido en:"
+      "es": "Ha vivido en:"
      },
      "choices": [
       {
