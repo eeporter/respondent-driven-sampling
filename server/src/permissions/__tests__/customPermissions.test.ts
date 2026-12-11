@@ -31,7 +31,10 @@ describe('Custom permissions', () => {
 		const ability = volunteerWith([]);
 
 		expect(
-			ability.can(ACTIONS.CASL.READ, subject(SUBJECTS.USER, { _id: self }))
+			ability.can(
+				ACTIONS.CASL.READ,
+				subject(SUBJECTS.USER, { _id: self })
+			)
 		).toBe(true);
 		expect(
 			ability.cannot(
@@ -43,11 +46,18 @@ describe('Custom permissions', () => {
 
 	test('a permission without conditions applies everywhere', () => {
 		const ability = volunteerWith([
-			{ action: ACTIONS.CASL.READ, subject: SUBJECTS.USER, conditions: [] }
+			{
+				action: ACTIONS.CASL.READ,
+				subject: SUBJECTS.USER,
+				conditions: []
+			}
 		]);
 
 		expect(
-			ability.can(ACTIONS.CASL.READ, subject(SUBJECTS.USER, { _id: other }))
+			ability.can(
+				ACTIONS.CASL.READ,
+				subject(SUBJECTS.USER, { _id: other })
+			)
 		).toBe(true);
 	});
 
@@ -122,12 +132,19 @@ describe('Custom permissions', () => {
 
 	test('custom permissions combine with role rules', () => {
 		const ability = volunteerWith([
-			{ action: ACTIONS.CASL.READ, subject: SUBJECTS.USER, conditions: [] }
+			{
+				action: ACTIONS.CASL.READ,
+				subject: SUBJECTS.USER,
+				conditions: []
+			}
 		]);
 
 		// From the custom permission
 		expect(
-			ability.can(ACTIONS.CASL.READ, subject(SUBJECTS.USER, { _id: other }))
+			ability.can(
+				ACTIONS.CASL.READ,
+				subject(SUBJECTS.USER, { _id: other })
+			)
 		).toBe(true);
 		// Role rules still apply: a volunteer can't edit another user
 		expect(

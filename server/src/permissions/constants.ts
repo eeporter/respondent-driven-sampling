@@ -7,7 +7,7 @@ import {
 	hasSameLocation,
 	isCreatedBySelf,
 	isSelf,
-	isToday
+	isWithinLast24Hours
 } from '@/permissions/utils';
 
 export const ROLES = {
@@ -93,7 +93,7 @@ export const CONDITION_QUERIES: Record<
 		...hasRole(['ADMIN'])
 	}),
 	[CONDITIONS.WAS_CREATED_TODAY]: (ctx: Context) => ({
-		...isToday('createdAt', ctx.timezone)
+		...isWithinLast24Hours('createdAt', ctx.timezone)
 	})
 };
 

@@ -22,7 +22,7 @@ import {
 	hasSameLocation,
 	isCreatedBySelf,
 	isSelf,
-	isToday
+	isWithinLast24Hours
 } from '@/permissions/utils';
 
 // Assigns authorization by role and action
@@ -30,7 +30,11 @@ export default function defineAbilitiesForUser(
 	userRole: Role,
 	userObjectId: string,
 	latestLocationObjectId: string,
-	permissions: { action: Action; subject: Subject; conditions: Condition[] }[],
+	permissions: {
+		action: Action;
+		subject: Subject;
+		conditions: Condition[];
+	}[],
 	timezone: string
 ): Ability {
 	const builder = new AbilityBuilder<Ability>(createMongoAbility);
@@ -102,9 +106,9 @@ function applyAdminPermissions(builder: AbilityBuilder<Ability>, ctx: Context) {
 	builder.can(ACTIONS.CUSTOM.CREATE_WITHOUT_REFERRAL, SUBJECTS.SURVEY);
 	// can read all surveys (all locations/times)
 	builder.can(ACTIONS.CASL.READ, SUBJECTS.SURVEY);
-	// can update any surveys created today
+	// can update any surveys created in the last 24 hours
 	builder.can(ACTIONS.CASL.UPDATE, SUBJECTS.SURVEY, {
-		...isToday('createdAt', ctx.timezone)
+		...isWithinLast24Hours('createdAt', ctx.timezone)
 	});
 	builder.cannot(ACTIONS.CASL.DELETE, SUBJECTS.SURVEY);
 
@@ -119,11 +123,11 @@ function applyManagerPermissions(
 ) {
 	// User actions
 	builder.can(ACTIONS.CASL.READ, SUBJECTS.USER);
-	// can only approve volunteers created today at their latest location
+	// can only approve volunteers created in the last 24 hours at their latest location
 	builder.can(ACTIONS.CASL.UPDATE, SUBJECTS.USER, FIELDS.USER.APPROVAL, {
 		...hasRole(['VOLUNTEER']),
 		...hasSameLocation(ctx.latestLocationObjectId),
-		...isToday('createdAt', ctx.timezone)
+		...isWithinLast24Hours('createdAt', ctx.timezone)
 	});
 	// managers can pre-approve/create volunteers at their location
 	builder.can(ACTIONS.CASL.CREATE, SUBJECTS.USER, {
@@ -142,10 +146,10 @@ function applyManagerPermissions(
 	// Survey actions
 	builder.can(ACTIONS.CASL.CREATE, SUBJECTS.SURVEY);
 	builder.can(ACTIONS.CUSTOM.CREATE_WITHOUT_REFERRAL, SUBJECTS.SURVEY);
-	// can only read/update surveys created at their own location today
+	// can only read/update surveys created at their own location in the last 24 hours
 	builder.can([ACTIONS.CASL.UPDATE, ACTIONS.CASL.READ], SUBJECTS.SURVEY, {
 		...hasSameLocation(ctx.latestLocationObjectId),
-		...isToday('createdAt', ctx.timezone)
+		...isWithinLast24Hours('createdAt', ctx.timezone)
 	});
 	builder.cannot(ACTIONS.CASL.DELETE, SUBJECTS.SURVEY);
 
@@ -173,11 +177,11 @@ function applyVolunteerPermissions(
 	// Survey actions
 	builder.can(ACTIONS.CASL.CREATE, SUBJECTS.SURVEY);
 	builder.can(ACTIONS.CUSTOM.CREATE_WITHOUT_REFERRAL, SUBJECTS.SURVEY);
-	// can only read & update surveys created by themselves at their own location today
+	// can only read & update surveys created by themselves at their own location in the last 24 hours
 	builder.can([ACTIONS.CASL.READ, ACTIONS.CASL.UPDATE], SUBJECTS.SURVEY, {
 		...isCreatedBySelf(ctx.userObjectId),
 		...hasSameLocation(ctx.latestLocationObjectId),
-		...isToday('createdAt', ctx.timezone)
+		...isWithinLast24Hours('createdAt', ctx.timezone)
 	});
 	builder.cannot(ACTIONS.CASL.DELETE, SUBJECTS.SURVEY);
 

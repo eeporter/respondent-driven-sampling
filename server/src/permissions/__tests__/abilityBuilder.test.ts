@@ -6,13 +6,13 @@ import { AuthenticatedRequest } from '../../types/auth';
 import defineAbilitiesForUser from '../abilityBuilder';
 import { ACTIONS, ROLES, SUBJECTS } from '../constants';
 
-// Mock the isToday function to return a valid MongoDB expression for today's date
+// Mock the isWithinLast24Hours function to return a valid MongoDB expression for today's date
 // Current implementation cannot compile correctly under test conditions
 jest.mock('../utils', () => {
 	const actual = jest.requireActual('../utils');
 	return {
 		...(actual as Record<string, any>),
-		isToday: (fieldName: string, _timezone: string) => {
+		isWithinLast24Hours: (fieldName: string, _timezone: string) => {
 			const startOfDay = new Date();
 			startOfDay.setHours(0, 0, 0, 0);
 
@@ -665,7 +665,9 @@ describe('CASL abilityBuilder', () => {
 					createdAt: today
 				});
 
-				expect(ability.can(ACTIONS.CASL.READ, otherUserSurvey)).toBe(true);
+				expect(ability.can(ACTIONS.CASL.READ, otherUserSurvey)).toBe(
+					true
+				);
 			});
 
 			test('Manager cannot read surveys from different location', () => {
@@ -736,7 +738,9 @@ describe('CASL abilityBuilder', () => {
 					createdAt: today
 				});
 
-				expect(ability.can(ACTIONS.CASL.UPDATE, otherUserSurvey)).toBe(true);
+				expect(ability.can(ACTIONS.CASL.UPDATE, otherUserSurvey)).toBe(
+					true
+				);
 			});
 
 			test('Manager cannot read or update other users surveys at a different location', () => {
@@ -754,9 +758,9 @@ describe('CASL abilityBuilder', () => {
 					createdAt: today
 				});
 
-				expect(ability.cannot(ACTIONS.CASL.READ, otherLocationSurvey)).toBe(
-					true
-				);
+				expect(
+					ability.cannot(ACTIONS.CASL.READ, otherLocationSurvey)
+				).toBe(true);
 				expect(
 					ability.cannot(ACTIONS.CASL.UPDATE, otherLocationSurvey)
 				).toBe(true);
@@ -778,7 +782,9 @@ describe('CASL abilityBuilder', () => {
 				});
 
 				expect(ability.cannot(ACTIONS.CASL.READ, oldSurvey)).toBe(true);
-				expect(ability.cannot(ACTIONS.CASL.UPDATE, oldSurvey)).toBe(true);
+				expect(ability.cannot(ACTIONS.CASL.UPDATE, oldSurvey)).toBe(
+					true
+				);
 			});
 
 			test('Manager cannot delete surveys', () => {
@@ -1074,13 +1080,13 @@ describe('CASL abilityBuilder', () => {
 			});
 
 			test('Volunteer cannot update surveys from other users', () => {
-			const ability = defineAbilitiesForUser(
-				ROLES.VOLUNTEER,
-				self.userObjectId,
-				location1,
-				[],
-				TEST_TIMEZONE
-			);
+				const ability = defineAbilitiesForUser(
+					ROLES.VOLUNTEER,
+					self.userObjectId,
+					location1,
+					[],
+					TEST_TIMEZONE
+				);
 
 				const otherUserSurvey = subject('Survey', {
 					createdByUserObjectId: otherUser.userObjectId,
@@ -1094,13 +1100,13 @@ describe('CASL abilityBuilder', () => {
 			});
 
 			test('Volunteer cannot delete surveys', () => {
-			const ability = defineAbilitiesForUser(
-				ROLES.VOLUNTEER,
-				self.userObjectId,
-				location1,
-				[],
-				TEST_TIMEZONE
-			);
+				const ability = defineAbilitiesForUser(
+					ROLES.VOLUNTEER,
+					self.userObjectId,
+					location1,
+					[],
+					TEST_TIMEZONE
+				);
 
 				expect(
 					ability.cannot(ACTIONS.CASL.DELETE, SUBJECTS.SURVEY)
