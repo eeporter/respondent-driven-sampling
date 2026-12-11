@@ -13,7 +13,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { SurveyDocument } from '@/types/Survey';
 
-import { toPacificDateTimeString } from '../utils/SurveyEntryDashboardUtils';
+import { toUtcDateTimeString } from '../utils/SurveyEntryDashboardUtils';
 
 interface SurveyEntryDashboardRowProps {
 	survey: SurveyDocument;
@@ -32,7 +32,7 @@ export default function SurveyEntryDashboardRow({
 
 	return (
 		<TableRow hover sx={{ '&:hover': { backgroundColor: '#f8f8f8' } }}>
-			<TableCell>{toPacificDateTimeString(survey.createdAt)}</TableCell>
+			<TableCell>{toUtcDateTimeString(survey.createdAt)}</TableCell>
 			<TableCell>{survey.surveyCode ?? 'N/A'}</TableCell>
 			<TableCell>{survey.locationName ?? 'N/A'}</TableCell>
 			<TableCell>{survey.employeeName}</TableCell>

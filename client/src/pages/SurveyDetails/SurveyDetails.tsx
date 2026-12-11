@@ -181,7 +181,7 @@ export default function SurveyDetails() {
 						</p>
 						<p>
 							<strong>Date and Time:</strong>{' '}
-							{new Date(survey.createdAt).toLocaleString()}
+							{`${new Date(survey.createdAt).toLocaleString('en-US', { timeZone: 'UTC' })} UTC`}
 						</p>
 						{survey.responses &&
 							surveyDetailsFields

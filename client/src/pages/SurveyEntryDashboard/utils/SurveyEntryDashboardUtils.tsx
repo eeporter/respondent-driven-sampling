@@ -1,10 +1,11 @@
 import { SurveyDocument } from '@/types/Survey';
 
-export const toPacificDateOnlyString = (input: string | number | Date) => {
+// Survey times are shown in UTC (Emily, 2026-12-11), matching the database and exports.
+export const toUtcDateOnlyString = (input: string | number | Date) => {
 	const d = input instanceof Date ? input : new Date(input);
 	if (isNaN(d.getTime())) return '';
 	const opts: Intl.DateTimeFormatOptions = {
-		timeZone: 'America/Los_Angeles',
+		timeZone: 'UTC',
 		year: 'numeric',
 		month: '2-digit',
 		day: '2-digit'
@@ -16,10 +17,10 @@ export const toPacificDateOnlyString = (input: string | number | Date) => {
 	return `${y}-${m}-${day}`;
 };
 
-export const toPacificDateTimeString = (input: string | number | Date) => {
+export const toUtcDateTimeString = (input: string | number | Date) => {
 	const d = input instanceof Date ? input : new Date(input);
 	if (isNaN(d.getTime())) return '';
-	return d.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' });
+	return `${d.toLocaleString('en-US', { timeZone: 'UTC' })} UTC`;
 };
 
 /**
@@ -41,8 +42,8 @@ export const filterSurveysByDate = (
 
 	return surveys.filter((s: SurveyDocument) => {
 		if (viewAll) return true;
-		const surveyDate = toPacificDateOnlyString(s.createdAt);
-		const selDate = toPacificDateOnlyString(selectedDate);
+		const surveyDate = toUtcDateOnlyString(s.createdAt);
+		const selDate = toUtcDateOnlyString(selectedDate);
 		return surveyDate && surveyDate === selDate;
 	});
 };

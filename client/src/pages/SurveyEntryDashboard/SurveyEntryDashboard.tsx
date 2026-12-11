@@ -14,7 +14,7 @@ import {
 	paginateSurveys,
 	searchSurveys,
 	sortSurveys,
-	toPacificDateOnlyString
+	toUtcDateOnlyString
 } from './utils/SurveyEntryDashboardUtils';
 
 export default function SurveyEntryDashboard() {
@@ -126,7 +126,7 @@ export default function SurveyEntryDashboard() {
 			>
 				{viewAll
 					? 'Viewing All Survey Entries'
-					: `Entries for: ${toPacificDateOnlyString(selectedDate)}`}
+					: `Entries for: ${toUtcDateOnlyString(selectedDate)}`}
 				{selectedLocation && ` • Location: ${selectedLocation}`}
 			</Typography>
 
