@@ -16,7 +16,7 @@ import {
 	TextField
 } from '@mui/material';
 
-import { toUtcDateOnlyString } from '../utils/SurveyEntryDashboardUtils';
+import { toPacificDateOnlyString } from '../utils/SurveyEntryDashboardUtils';
 
 interface FilterDialogProps {
 	open: boolean;
@@ -81,7 +81,7 @@ export default function FilterDialog({
 						type="date"
 						fullWidth
 						sx={{ mt: 2 }}
-						value={toUtcDateOnlyString(tempSelectedDate)}
+						value={toPacificDateOnlyString(tempSelectedDate)}
 						onChange={e => {
 							const [y, m, d] = e.target.value
 								.split('-')
