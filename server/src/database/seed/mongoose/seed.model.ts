@@ -1,6 +1,7 @@
 import mongoose, { InferSchemaType, Model, Schema } from 'mongoose';
 
 import { injectSeedHooks } from '@/database/seed/mongoose/seed.hooks';
+import { addLocalTimestamps } from '@/database/utils/localTimestamps';
 
 const seedSchema = new Schema(
 	{
@@ -30,6 +31,8 @@ const seedSchema = new Schema(
 );
 
 injectSeedHooks(seedSchema);
+// Local-time copies of the UTC timestamps (createdAtLocal, ...)
+addLocalTimestamps(seedSchema, ['createdAt'], []);
 
 export type ISeed = InferSchemaType<typeof seedSchema>;
 const Seed: Model<ISeed> = mongoose.model<ISeed>('Seed', seedSchema);

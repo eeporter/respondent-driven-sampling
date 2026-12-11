@@ -4,6 +4,7 @@ import mongoose, { InferSchemaType, Model, Schema, Types } from 'mongoose';
 
 import { injectUserHooks } from '@/database/user/mongoose/user.hooks';
 import { ApprovalStatus } from '@/database/utils/constants';
+import { addLocalTimestamps } from '@/database/utils/localTimestamps';
 import {
 	ACTION_ENUM,
 	CONDITION_ENUM,
@@ -60,6 +61,12 @@ const userSchema = new Schema(
 );
 
 injectUserHooks(userSchema);
+// Local-time copies of the UTC timestamps (createdAtLocal, ...)
+addLocalTimestamps(
+	userSchema,
+	['createdAt', 'updatedAt', 'deletedAt'],
+	['deletedAt']
+);
 
 export type IUser = InferSchemaType<typeof userSchema>;
 const User: Model<IUser> = mongoose.model<IUser>('User', userSchema);

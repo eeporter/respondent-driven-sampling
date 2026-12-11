@@ -19,7 +19,9 @@
 		"generate-seeds": "tsx --env-file=.env src/scripts/generateSeeds.ts",
 		"generate-seeds:test": "tsx --env-file=.env.test src/scripts/generateSeeds.ts",
 		"generate-coupons": "tsx --env-file=.env src/scripts/generateCoupons.ts",
-		"sms": "tsx --env-file=.env src/scripts/smsCRUD.ts"
+		"sms": "tsx --env-file=.env src/scripts/smsCRUD.ts",
+		"backfill-local-times": "tsx --env-file=.env src/scripts/backfillLocalTimestamps.ts",
+		"backfill-local-times:test": "tsx --env-file=.env.test src/scripts/backfillLocalTimestamps.ts"
 	},
 	"keywords": [],
 	"author": "",

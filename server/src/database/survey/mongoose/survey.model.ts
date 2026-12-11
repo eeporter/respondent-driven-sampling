@@ -1,6 +1,7 @@
 import mongoose, { InferSchemaType, Model, Schema, Types } from 'mongoose';
 
 import { injectSurveyHooks } from '@/database/survey/mongoose/survey.hooks';
+import { addLocalTimestamps } from '@/database/utils/localTimestamps';
 
 const surveySchema = new Schema(
 	{
@@ -41,13 +42,19 @@ const surveySchema = new Schema(
 			{ fields: 'parentSurveyCode' },
 			{ fields: 'childSurveyCodes', unique: true },
 			{ fields: 'siteLocation' },
-			{ createdByUserObjectId: 1, updatedAt: -1 }, // Compound index for latest survey by user
+			{ createdByUserObjectId: 1, updatedAt: -1 } // Compound index for latest survey by user
 		]
 	}
 );
 
 // Pre-save hooks to enforce validation on all database writes
 injectSurveyHooks(surveySchema);
+// Local-time copies of the UTC timestamps (createdAtLocal, ...)
+addLocalTimestamps(
+	surveySchema,
+	['createdAt', 'updatedAt', 'deletedAt'],
+	['deletedAt']
+);
 
 export type ISurvey = InferSchemaType<typeof surveySchema>;
 const Survey: Model<ISurvey> = mongoose.model<ISurvey>('Survey', surveySchema);
