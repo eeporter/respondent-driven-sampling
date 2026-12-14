@@ -694,32 +694,37 @@
           "otherText": "Other (please specify)"
         },
         {
-          "type": "panel",
+          "type": "multipletext",
           "name": "time_site",
-          "title": "How long did it take you to get to this location?",
-          "elements": [
+          "title": "How long did it take you to get to this location today?",
+          "description": "Enter hours (decimals allowed, e.g., 1.5) or minutes (whole numbers only, e.g., 45). Either field can be blank if the other is filled.",
+          "items": [
             {
-              "type": "slider",
-              "name": "hours_site",
+              "name": "hours",
               "title": "Hours",
-              "max": 10,
-              "step": 2,
-              "customLabels": [
-                0,
-                2,
-                4,
-                6,
-                8,
-                10
-              ],
-              "labelFormat": ""
+              "inputType": "number",
+              "min": 0,
+              "validators": [
+                {
+                  "type": "numeric",
+                  "minValue": 0,
+                  "text": "Enter hours as 0 or more (decimals allowed, for example, 1.5)."
+                }
+              ]
             },
             {
-              "type": "slider",
-              "name": "minutes_site",
+              "name": "minutes",
               "title": "Minutes",
-              "max": 60,
-              "step": 12
+              "inputType": "number",
+              "min": 0,
+              "step": 1,
+              "validators": [
+                {
+                  "type": "regex",
+                  "regex": "^\\d+$",
+                  "text": "Enter minutes as a whole number, with no decimals (for example, 45)."
+                }
+              ]
             }
           ]
         },
