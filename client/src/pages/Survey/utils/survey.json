@@ -2902,7 +2902,10 @@
       "default": "23. What gender or genders do you identify with?",
       "es": "23. ¿Con qué género o géneros se identifica?"
      },
-     "description": "Wait for response, and select ALL that apply. If response is not listed, indicate options and ask: “which options do you prefer?\" Response card available.",
+     "description": {
+      "default": "Wait for response, and select ALL that apply. If response is not listed, indicate options and ask: “which options do you prefer?\" Response card available.",
+      "es": "Wait for response, and select ALL that apply. If response is not listed, indicate options and ask: “¿Cuáles opciones prefiere?” Response card available."
+     },
      "choices": [
       {
        "value": "Man (boy, if child)",
