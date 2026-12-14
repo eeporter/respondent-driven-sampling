@@ -4649,7 +4649,7 @@
      "name": "household_adults",
      "title": {
       "default": "Family members 18 and older",
-      "es": "Familiares de 18 años o más"
+      "es": "Family members 18 and older"
      },
      "panelCount": 0,
      "minPanelCount": 0,
@@ -4661,7 +4661,7 @@
      },
      "templateTitle": {
       "default": "Family member: {panel.Q24f}",
-      "es": "Familiar: {panel.Q24f}"
+      "es": "Family member: {panel.Q24f}"
      },
      "templateElements": [
       {
@@ -5882,7 +5882,7 @@
      ],
      "templateTabTitle": {
       "default": "Adult {panelIndex}",
-      "es": "Adulto/a {panelIndex}"
+      "es": "Adult {panelIndex}"
      },
      "allowAddPanel": false
     }
