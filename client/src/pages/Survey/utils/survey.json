@@ -356,21 +356,7 @@
           "type": "dropdown",
           "name": "first_time_homeless",
           "title": "Is this the first time you have been homeless?  ",
-          "choicesFromQuestion": "veteran",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "veteran"
         },
         {
           "type": "dropdown",
@@ -415,21 +401,7 @@
           "type": "dropdown",
           "name": "length_of_homelessness",
           "title": "In the past 3 years, how many total months have you been without housing? \n",
-          "choicesFromQuestion": "stable_housing",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "stable_housing"
         },
         {
           "type": "dropdown",
@@ -522,20 +494,6 @@
           "name": "natural_disaster",
           "title": "Are you currently homeless because of a natural disaster? ",
           "choicesFromQuestion": "veteran",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ],
           "otherText": "If yes, what kind?"
         },
         {
@@ -570,21 +528,7 @@
           "type": "dropdown",
           "name": "dv",
           "title": "The next question is about personal safety. You can skip it if you’d prefer not to answer. I just want to make sure we ask it in case it helps connect someone with services or support. Are you currently homeless because you are fleeing domestic violence, dating violence, sexual assault, or stalking? ",
-          "choicesFromQuestion": "veteran",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "veteran"
         },
         {
           "type": "dropdown",
@@ -644,121 +588,37 @@
           "type": "dropdown",
           "name": "chronic",
           "title": "Do you have a long-term chronic health condition that impairs your ability to hold a job or live independently? ",
-          "choicesFromQuestion": "sud",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "sud"
         },
         {
           "type": "dropdown",
           "name": "mental_health",
           "title": "Do you have a long-term mental health disorder that impairs your ability to hold a job or live independently? ",
-          "choicesFromQuestion": "sud",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "sud"
         },
         {
           "type": "dropdown",
           "name": "physical_disability",
           "title": "Do you have a long-term physical disability that impairs your ability to hold a job or live independently? ",
-          "choicesFromQuestion": "sud",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "sud"
         },
         {
           "type": "dropdown",
           "name": "developmental_disability",
           "title": "Do you have a Developmental Disability? ",
-          "choicesFromQuestion": "sud",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "sud"
         },
         {
           "type": "dropdown",
           "name": "disability_benefits",
           "title": "Do you receive disability benefits? ",
-          "choicesFromQuestion": "sud",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "sud"
         },
         {
           "type": "dropdown",
           "name": "hiv_aids",
           "title": "Are you living with HIV or AIDS? ",
-          "choicesFromQuestion": "sud",
-          "choices": [
-            {
-              "value": "item1",
-              "text": "Item 1"
-            },
-            {
-              "value": "item2",
-              "text": "Item 2"
-            },
-            {
-              "value": "item3",
-              "text": "Item 3"
-            }
-          ]
+          "choicesFromQuestion": "sud"
         }
       ]
     },
@@ -776,42 +636,15 @@
           "name": "location_prior_homeless_localq",
           "title": "Where were you staying right before you became homeless? (Choose one)",
           "choices": [
-            {
-              "value": "item1",
-              "text": "A place you rented"
-            },
-            {
-              "value": "item2",
-              "text": "A place you owned"
-            },
-            {
-              "value": "item3",
-              "text": "Staying with family"
-            },
-            {
-              "value": "item4",
-              "text": "Staying with friends"
-            },
-            {
-              "value": "item5",
-              "text": "Hotel or motel (paid by self)"
-            },
-            {
-              "value": "item6",
-              "text": "Transitional housing"
-            },
-            {
-              "value": "item7",
-              "text": "Institutional setting (hospital, jail, treatment program, foster care, etc.)"
-            },
-            {
-              "value": "item8",
-              "text": "Person doesn't know"
-            },
-            {
-              "value": "item9",
-              "text": "Person prefers not to answer"
-            }
+            "A place you rented",
+            "A place you owned",
+            "Staying with family",
+            "Staying with friends",
+            "Hotel or motel (paid by self)",
+            "Transitional housing",
+            "Institutional setting (hospital, jail, treatment program, foster care, etc.)",
+            "Person doesn't know",
+            "Person prefers not to answer"
           ],
           "showOtherItem": true,
           "otherText": "Other temporary situation"
@@ -821,38 +654,14 @@
           "name": "cause_homeless",
           "title": "What was the main cause of your current housing situation? (Select up to 1) ",
           "choices": [
-            {
-              "value": "item1",
-              "text": "Job loss, eviction, or housing cost"
-            },
-            {
-              "value": "item2",
-              "text": "Family or relationship conflict"
-            },
-            {
-              "value": "item3",
-              "text": "Domestic violence or trafickking"
-            },
-            {
-              "value": "item4",
-              "text": "Medical or mental health crisis"
-            },
-            {
-              "value": "item5",
-              "text": "Substance use-related crisis or challenges"
-            },
-            {
-              "value": "item6",
-              "text": "Exit from jail, prison, or foster care"
-            },
-            {
-              "value": "item7",
-              "text": "Loss of caregiver or family change"
-            },
-            {
-              "value": "item8",
-              "text": "Natural disaster"
-            }
+            "Job loss, eviction, or housing cost",
+            "Family or relationship conflict",
+            "Domestic violence or trafickking",
+            "Medical or mental health crisis",
+            "Substance use-related crisis or challenges",
+            "Exit from jail, prison, or foster care",
+            "Loss of caregiver or family change",
+            "Natural disaster"
           ],
           "showOtherItem": true,
           "otherText": "Other (please specify)"
@@ -985,34 +794,35 @@
         },
         {
           "type": "checkbox",
-          "name": "giftcard_contact",
+          "name": "email_phone_consent",
           "title": "Do you consent to receive your gift cards via SMS or email?",
           "choices": [
             {
-              "value": "item1",
+              "value": "email",
               "text": "Email address"
             },
             {
-              "value": "item2",
+              "value": "phone",
               "text": "Phone number"
             }
           ],
-          "showNoneItem": true
+          "showNoneItem": true,
+          "noneText": "None"
         },
         {
           "type": "text",
           "name": "email",
-          "visibleIf": "{giftcard_contact} allof ['item1']",
+          "visibleIf": "{email_phone_consent} contains 'email'",
           "title": "What's your email address?",
-          "requiredIf": "{giftcard_contact} allof ['item1']",
+          "requiredIf": "{email_phone_consent} contains 'email'",
           "inputType": "email"
         },
         {
           "type": "text",
           "name": "phone",
-          "visibleIf": "{giftcard_contact} allof ['item2']",
+          "visibleIf": "{email_phone_consent} contains 'phone'",
           "title": "What's your phone number?",
-          "requiredIf": "{giftcard_contact} allof ['item2']",
+          "requiredIf": "{email_phone_consent} contains 'phone'",
           "inputType": "tel",
           "placeholder": "(___) ___-____"
         }
@@ -1032,30 +842,24 @@
           "name": "gift_card_check",
           "title": "Did the respondent receive a Gift Card?",
           "choices": [
-            {
-              "value": "item1",
-              "text": "Yes"
-            },
-            {
-              "value": "item2",
-              "text": "No"
-            }
+            "Yes",
+            "No"
           ],
           "showOtherItem": true
         },
         {
           "type": "text",
           "name": "gift_card_number",
-          "visibleIf": "{gift_card_check} = 'item1'",
+          "visibleIf": "{gift_card_check} = 'Yes'",
           "title": "Please enter the last 4 digits of the Gift Card:",
-          "requiredIf": "{gift_card_check} = 'item1'",
+          "requiredIf": "{gift_card_check} = 'Yes'",
           "inputType": "number"
         },
         {
           "type": "text",
-          "name": "gift_card_number_family",
-          "visibleIf": "{gift_card_check} = 'item1'",
-          "title": "Please enter the last 4 digits of the 2nd the Gift Card:",
+          "name": "gift_card_2",
+          "visibleIf": "{gift_card_check} = 'Yes'",
+          "title": "Please enter the last 4 digits of the 2nd Gift Card:",
           "description": "Note: Families with minor children receive two gift cards.",
           "inputType": "number"
         }
