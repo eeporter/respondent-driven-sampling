@@ -2712,7 +2712,7 @@
      "name": "Q18",
      "title": {
       "default": "19. In the past year, including this time, how many separate times have you experienced homelessness?",
-      "es": "19. Durante el año pasado, incluyendo esta ocasión, ¿cuántas veces por separado ha estado sin hogar?"
+      "es": "19. En el último año pasado, incluyendo esta vez, ¿cuántas veces distintas ha estado sin hogar?"
      },
      "description": "Example: respondent was housed for a short time in the past year and experienced homelessness before and after = two separate episodes of homelessness",
      "choices": [
