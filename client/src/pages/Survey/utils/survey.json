@@ -7806,21 +7806,21 @@
        "value": "Unemployed; actively looking for work",
        "text": {
         "default": "Unemployed; actively looking for work",
-        "es": "Desempleado; buscando trabajo activamente"
+        "es": "Desempleado/a; buscando trabajo activamente"
        }
       },
       {
        "value": "Unemployed; not actively looking for work",
        "text": {
         "default": "Unemployed; not actively looking for work",
-        "es": "Desempleado; sin buscar trabajo activamente"
+        "es": "Desempleado/a; sin buscar trabajo activamente"
        }
       },
       {
        "value": "Unemployed; student",
        "text": {
         "default": "Unemployed; student",
-        "es": "Desempleado; estudiante"
+        "es": "Desempleado/a; estudiante"
        }
       },
       {
