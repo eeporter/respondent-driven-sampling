@@ -3613,7 +3613,7 @@
        "name": "Q25c",
        "title": {
         "default": "30. How is {panel.Q24c} related to you?",
-        "es": "30. ¿Qué relación familiar tiene usted y {panel.Q24c}?"
+        "es": "30. ¿Qué relación familiar tiene usted con {panel.Q24c}?"
        },
        "choices": [
         {
