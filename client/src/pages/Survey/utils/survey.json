@@ -3572,7 +3572,7 @@
      "name": "children_order_note",
      "html": {
       "default": "<div style=\"margin: 4px 0 12px 0; color: #909090;\">Please suggest starting with the youngest child, followed by the next youngest, up to the oldest.</div>",
-      "es": "<div style=\"margin: 4px 0 12px 0; color: #909090;\">Sugiera empezar con el/la niño/a más pequeño/a, luego el/la siguiente, hasta el/la mayor.</div>"
+      "es": "<div style=\"margin: 4px 0 12px 0; color: #909090;\">Please suggest starting with the youngest child, followed by the next youngest, up to the oldest.</div>"
      }
     },
     {
@@ -3580,7 +3580,7 @@
      "name": "household_children",
      "title": {
       "default": "Children",
-      "es": "Niños"
+      "es": "Children"
      },
      "panelCount": 0,
      "minPanelCount": 0,
@@ -3592,7 +3592,7 @@
      },
      "templateTitle": {
       "default": "Child: {panel.Q24c}",
-      "es": "Niño/a: {panel.Q24c}"
+      "es": "Child: {panel.Q24c}"
      },
      "templateElements": [
       {
@@ -4612,7 +4612,7 @@
      ],
      "templateTabTitle": {
       "default": "Child {panelIndex}",
-      "es": "Niño/a {panelIndex}"
+      "es": "Child {panelIndex}"
      },
      "allowAddPanel": false
     }
