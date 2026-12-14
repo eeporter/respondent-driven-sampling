@@ -2932,7 +2932,7 @@
        "value": "Non-Binary",
        "text": {
         "default": "(4) Non-Binary",
-        "es": "(4) Genero no binario"
+        "es": "(4) Género no binario"
        }
       },
       {
@@ -2946,7 +2946,7 @@
        "value": "Questioning",
        "text": {
         "default": "(6) Questioning",
-        "es": "(6) Cuestionando el genero"
+        "es": "(6) Cuestionando el género"
        }
       },
       {
@@ -5088,7 +5088,7 @@
          "value": "Non-Binary",
          "text": {
           "default": "(4) Non-Binary",
-          "es": "(4) Género no binaro"
+          "es": "(4) Género no binario"
          }
         },
         {
