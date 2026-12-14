@@ -5250,7 +5250,10 @@
         "default": "44. Has {panel.Q24f} served any active duty in the following?",
         "es": "44. ¿{panel.Q24f} ha cumplido servicio activo en alguno de los siguientes?"
        },
-       "description": "Read each of the response options (U.S. Armed Forces, National Guard, Reserves)",
+       "description": {
+        "default": "Read each of the response options (U.S. Armed Forces, National Guard, Reserves)",
+        "es": "Read each of the response options below (Fuerzas Armadas, Guardia Nacional, y Fuerzas de Reserva). Select all that apply."
+       },
        "choices": [
         {
          "value": "U.S. Armed Forces (including Army, Air Force, Navy, Marine Corps, Coast Guard, or Space Force)",
