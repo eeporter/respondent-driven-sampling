@@ -6693,7 +6693,10 @@
       "default": "52. Are you currently experiencing homelessness because you are fleeing domestic violence, dating violence, sexual assault, or stalking?",
       "es": "52. ¿Está actualmente sin hogar debido a que está huyendo de violencia doméstica, violencia de pareja, acoso sexual, o de acoso general?"
      },
-     "description": "Please use the response card. If the person is not comfortable responding to the question, select Declined.",
+     "description": {
+      "default": "Please use the response card. If the person is not comfortable responding to the question, select Declined.",
+      "es": "Please use the response card. If the person is not comfortable responding to the question, select No respondió."
+     },
      "choices": [
       {
        "value": "Yes",
