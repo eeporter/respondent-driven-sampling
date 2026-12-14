@@ -2805,7 +2805,7 @@
      "name": "Q20",
      "title": {
       "default": "21. In the past 3 years, have you experienced homelessness for more than 12 months total?",
-      "es": "21. En los últimos 3 años, ¿ha estado sin hogar durante más de 12 meses en total?"
+      "es": "21. En los últimos 3 años, ¿ha estado sin hogar por más de 12 meses en total?"
      },
      "choices": [
       {
