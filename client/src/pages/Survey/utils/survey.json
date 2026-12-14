@@ -3498,7 +3498,7 @@
      "min": 0,
      "title": {
       "default": "Number of children under 18 living with participant",
-      "es": "Número de niños/as menores de 18 años que viven con el/la participante"
+      "es": "Número de niños/as menores de 18 años"
      },
      "isRequired": true,
      "setValueIf": "{Q23_End} notempty",
