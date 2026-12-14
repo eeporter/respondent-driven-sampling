@@ -3077,7 +3077,10 @@
       "default": "25. What races and/or ethnicities do you identify as?",
       "es": "25. ¿Con qué razas y/o etnias se identifica?"
      },
-     "description": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “Other race” & specify.",
+     "description": {
+      "default": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “Other race” & specify.",
+      "es": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “De otra raza” & specify."
+     },
      "choices": [
       {
        "value": "American Indian",
@@ -3741,7 +3744,10 @@
         "default": "32. What race and/or ethnicities does {panel.Q24c} identify as?",
         "es": "32. ¿Con qué razas y/o etnias se identifica {panel.Q24c}?"
        },
-       "description": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “Other race” & specify.",
+       "description": {
+        "default": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “Other race” & specify.",
+        "es": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “De otra raza” & specify."
+       },
        "choices": [
         {
          "value": "American Indian",
@@ -4780,7 +4786,10 @@
         "default": "40. What races and/or ethnicities does {panel.Q24f} identify as?",
         "es": "40. ¿Con qué razas y/o etnias se identifica {panel.Q24f}?"
        },
-       "description": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “Other race” & specify",
+       "description": {
+        "default": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “Other race” & specify",
+        "es": "Wait for response and choose ALL that apply. Read each category if response is not listed and/or select “De otra raza” & specify"
+       },
        "choices": [
         {
          "value": "American Indian",
