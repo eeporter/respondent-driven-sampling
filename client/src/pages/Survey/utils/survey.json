@@ -7413,14 +7413,14 @@
        "value": "Timed out or left previous housing program",
        "text": {
         "default": "Timed out or left previous housing program",
-        "es": "Lapso de programa de vivienda previo"
+        "es": "Se acabó el tiempo o dejó el programa de vivienda"
        }
       },
       {
        "value": "Left or aged out of foster care",
        "text": {
         "default": "Left or aged out of foster care",
-        "es": "Transición de programa de orfanato"
+        "es": "Salió o cumplió la edad del cuidado de crianza"
        }
       },
       {
@@ -7448,7 +7448,7 @@
        "value": "Mental health issues",
        "text": {
         "default": "Mental health issues",
-        "es": "Problemas de Salud Mental"
+        "es": "Problemas de salud mental"
        }
       },
       {
