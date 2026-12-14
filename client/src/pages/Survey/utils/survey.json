@@ -3191,7 +3191,7 @@
        "value": "Hispanic",
        "text": {
         "default": "Hispanic",
-        "es": "Hispana/o"
+        "es": "Hispano(a)"
        }
       },
       {
@@ -3202,7 +3202,7 @@
        "value": "Middle Eastern",
        "text": {
         "default": "Middle Eastern",
-        "es": "Medio oriente"
+        "es": "Medio Oriente"
        }
       },
       {
@@ -3223,21 +3223,21 @@
        "value": "Guamanian or Chamorro",
        "text": {
         "default": "Guamanian or Chamorro",
-        "es": "Guamaniano o chamorro"
+        "es": "Guamaniano(a) o chamorro(a)"
        }
       },
       {
        "value": "Samoan",
        "text": {
         "default": "Samoan",
-        "es": "Samoano"
+        "es": "Samoano(a)"
        }
       },
       {
        "value": "Other Pacific Islander, specify:",
        "text": {
         "default": "Other Pacific Islander (specify):",
-        "es": "Oriundo de otras islas del Pacífico (especifique):"
+        "es": "Otro/a de otras islas del Pacífico (especifique):"
        }
       },
       {
@@ -3287,7 +3287,7 @@
      "name": "Q10_specify_26",
      "title": {
       "default": "Other Pacific Islander (specify):",
-      "es": "Oriundo de otras islas del Pacífico (especifique):"
+      "es": "Otro/a de otras islas del Pacífico (especifique):"
      },
      "visibleIf": "{Q10} contains 'Other Pacific Islander, specify:'"
     },
@@ -3858,7 +3858,7 @@
          "value": "Hispanic",
          "text": {
           "default": "Hispanic",
-          "es": "Hispana/o"
+          "es": "Hispano(a)"
          }
         },
         {
@@ -3890,21 +3890,21 @@
          "value": "Guamanian or Chamorro",
          "text": {
           "default": "Guamanian or Chamorro",
-          "es": "Guamaniano (a) o chamorro (a)"
+          "es": "Guamaniano(a) o chamorro(a)"
          }
         },
         {
          "value": "Samoan",
          "text": {
           "default": "Samoan",
-          "es": "Samoano (a)"
+          "es": "Samoano(a)"
          }
         },
         {
          "value": "Other Pacific Islander (specify):",
          "text": {
           "default": "Other Pacific Islander (specify):",
-          "es": "Oriundo de otras islas del Pacífico (especifique):"
+          "es": "Otro/a de otras islas del Pacífico (especifique):"
          }
         },
         {
@@ -3955,7 +3955,7 @@
        "name": "Q28c_specify_15",
        "title": {
         "default": "Other Pacific Islander (specify):",
-        "es": "Oriundo de otras islas del Pacífico (especifique):"
+        "es": "Otro/a de otras islas del Pacífico (especifique):"
        },
        "visibleIf": "({panel.Q28c} contains 'Other Pacific Islander (specify):') and {panel.Q26c_unit} <> 'Respondent does not have a child under 18 living with them'"
       },
@@ -4900,7 +4900,7 @@
          "value": "Hispanic",
          "text": {
           "default": "Hispanic",
-          "es": "Hispana/o"
+          "es": "Hispano(a)"
          }
         },
         {
@@ -4946,7 +4946,7 @@
          "value": "Other Pacific Islander (specify):",
          "text": {
           "default": "Other Pacific Islander (specify):",
-          "es": "Oriundo de otras islas del Pacífico (especifique):"
+          "es": "Otro/a de otras islas del Pacífico (especifique):"
          }
         },
         {
@@ -4997,7 +4997,7 @@
        "name": "Q28f_specify_15",
        "title": {
         "default": "Other Pacific Islander (specify):",
-        "es": "Oriundo de otras islas del Pacífico (especifique):"
+        "es": "Otro/a de otras islas del Pacífico (especifique):"
        },
        "visibleIf": "({panel.Q28f} contains 'Other Pacific Islander (specify):') and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'"
       },
