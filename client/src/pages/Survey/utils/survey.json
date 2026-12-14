@@ -2290,7 +2290,7 @@
        "value": "Yes",
        "text": {
         "default": "Makeshift shelter? (i.e. structure made of available materials that is NOT meant for human habitation. )",
-        "es": "¿Refugio provisional?"
+        "es": "¿Refugio improvisado? (una estructura hecha de materiales disponibles)"
        }
       }
      ]
@@ -2300,7 +2300,7 @@
      "name": "Q22_MSh_choice",
      "title": {
       "default": "At any given time, how many other people lived with you in the makeshift shelter?",
-      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su refugio provisional?"
+      "es": "En cualquier dado momento, ¿cuántas personas vivieron en su refugio improvisado?"
      },
      "description": "If the individual lived alone, please input 0.",
      "choices": [
