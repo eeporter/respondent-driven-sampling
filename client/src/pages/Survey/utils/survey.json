@@ -3304,8 +3304,8 @@
      "type": "html",
      "name": "Q10_followup",
      "html": {
-      "default": "<div style=\"margin: 6px 0;\"><strong>Are there any other races or ethnicities with which you identify?</strong></div>",
-      "es": "<div style=\"margin: 6px 0;\"><strong>¿Usted se identifica con otras razas y/o etnias?</strong></div>"
+      "default": "<div style=\"margin: 6px 0;\"><strong>Are there any other races or ethnicities with which you identify?</strong></div><div style=\"margin: 0 0 6px 0; font-size: 0.9em; color: #555;\">Use same response area as above to mark any additional responses. Offer to read list of responses if needed.</div>",
+      "es": "<div style=\"margin: 6px 0;\"><strong>¿Usted se identifica con otras razas y/o etnias?</strong></div><div style=\"margin: 0 0 6px 0; font-size: 0.9em; color: #555;\">Use same response area as above to mark any additional responses. Offer to read list of responses if needed.</div>"
      }
     }
    ],
