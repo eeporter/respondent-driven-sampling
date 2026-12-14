@@ -4071,7 +4071,7 @@
          "value": "Different identity",
          "text": {
           "default": "(5) Different Identity (specify):",
-          "es": "(5) Identidad diferente (especifique):"
+          "es": "(5) Identidad diferente"
          }
         },
         {
@@ -4115,7 +4115,7 @@
         "default": "Different Identity (specify):",
         "es": "Identidad diferente (especifique):"
        },
-       "visibleIf": "({panel.Q29c} contains 'Different identity') and {panel.Q26c_unit} <> 'Respondent does not have a child under 18 living with them'"
+       "visibleIf": "{survey_language} <> 'es' and ({panel.Q29c} contains 'Different identity') and {panel.Q26c_unit} <> 'Respondent does not have a child under 18 living with them'"
       },
       {
        "type": "html",
