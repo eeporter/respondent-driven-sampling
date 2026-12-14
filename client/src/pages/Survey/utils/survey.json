@@ -4641,7 +4641,7 @@
      "name": "adults_prompt",
      "html": {
       "default": "<div style=\"margin: 6px 0;\"><strong>Next I'm going to ask some questions about the family members over 18 you live with and told me about. I'm going to refer to them by the initial(s) or nickname(s) you gave me.</strong></div>",
-      "es": "<div style=\"margin: 6px 0;\"><strong>A continuación, voy a hacerle algunas preguntas sobre los adultos mayores de 18 años con las que usted vive. Voy a referirme a ellos con las iniciales o los seudónimos que me dio.</strong></div>"
+      "es": "<div style=\"margin: 6px 0;\"><strong>A continuación, voy a hacerle algunas preguntas sobre los adultos mayores de 18 años con las que usted vive. Voy a referirme a ellos con las iniciales de sus nombres o los apodos que me dio.</strong></div>"
      }
     },
     {
