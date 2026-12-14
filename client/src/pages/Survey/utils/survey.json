@@ -5122,7 +5122,7 @@
          "value": "Different identity",
          "text": {
           "default": "(5) Different Identity (specify):",
-          "es": "(5) Identidad diferente (especifique):"
+          "es": "(5) Identidad diferente"
          }
         },
         {
@@ -5166,7 +5166,7 @@
         "default": "Different Identity (specify):",
         "es": "Identidad diferente (especifique):"
        },
-       "visibleIf": "({panel.Q29f} contains 'Different identity') and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'"
+       "visibleIf": "{survey_language} <> 'es' and ({panel.Q29f} contains 'Different identity') and {panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'"
       },
       {
        "type": "radiogroup",
