@@ -3513,7 +3513,7 @@
      "min": 0,
      "title": {
       "default": "Number of people 18 and older living with participant",
-      "es": "Número de adultos mayores de 18 años"
+      "es": "Número de adultos de 18 años o más"
      },
      "isRequired": true,
      "setValueIf": "{Q23_End} notempty",
