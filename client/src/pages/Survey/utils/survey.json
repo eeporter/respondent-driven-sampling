@@ -85,7 +85,7 @@
           "choices": [
             {
               "value": "outdoors",
-              "text": "Outdoors (street, park, encampment)1"
+              "text": "Outdoors (street, park, encampment)"
             },
             {
               "value": "vehicle",
@@ -874,13 +874,10 @@
         {
           "type": "checkbox",
           "name": "question5",
-          "title": "What transportation did you use to come to {location}?",
+          "title": "What transportation did you use to come to this location?",
           "choices": [
             "Bus",
-            {
-              "value": "Link light Rail",
-              "text": "Metro Rail (change as needed)"
-            },
+            "Metro Rail",
             "Car",
             "Bicycle / Bike"
           ],
@@ -890,7 +887,7 @@
         {
           "type": "panel",
           "name": "time_site",
-          "title": "How long did it take you to get to {location}?",
+          "title": "How long did it take you to get to this location?",
           "elements": [
             {
               "type": "slider",
@@ -918,18 +915,20 @@
           ]
         },
         {
-          "type": "checkbox",
+          "type": "radiogroup",
           "name": "question6",
-          "title": "About how many miles did you travel to {location}?",
+          "title": "Approximately how many miles did you travel to get to this location today?",
+          "description": "Wait for a response and then select the option that best reflects the individual's answer.",
           "choices": [
-            "Less than half a mile",
-            {
-              "value": "Item 1",
-              "text": "Half a mile to 1 mile"
-            }
-          ],
-          "showOtherItem": true,
-          "otherText": "Other (please specify in integer miles)"
+            "Less than 1 mile",
+            "1-5 miles",
+            "6-10 miles",
+            "11-20 miles",
+            "21-30 miles",
+            "31 or more miles",
+            "Declined",
+            "Don't know"
+          ]
         }
       ]
     },
