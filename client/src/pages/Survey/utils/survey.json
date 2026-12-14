@@ -3982,7 +3982,7 @@
        "name": "Q30c_prompt",
        "html": {
         "default": "<div style=\"margin: 6px 0 16px 0;\"><strong>Due to the personal nature of the following questions, we have response cards for you to tell me the number that corresponds to your answer if needed.</strong></div>",
-        "es": "<div style=\"margin: 6px 0 16px 0;\"><strong>Debido a que las siguientes preguntas son personales, también tenemos las opciones presentadas en una tarjeta para que me diga el número que corresponde a su respuesta.</strong></div>"
+        "es": "<div style=\"margin: 6px 0 16px 0;\"><strong>Dado a que las siguientes preguntas son personales, también tenemos las opciones presentadas en una tarjeta para que me diga el número que corresponde a su respuesta.</strong></div>"
        },
        "visibleIf": "{panel.Q26c_unit} <> 'Respondent does not have a child under 18 living with them'"
       },
