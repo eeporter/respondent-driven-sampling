@@ -7263,7 +7263,7 @@
        "value": "Parking lot (Surface)",
        "text": {
         "default": "Parking lot (Surface)",
-        "es": "Estacionamiento (superficie)"
+        "es": "Estacionamiento/Un parqueo (superficie)"
        }
       },
       {
@@ -7333,14 +7333,14 @@
        "value": "Other place not meant for human habitation",
        "text": {
         "default": "Other place not meant for human habitation",
-        "es": "Otro refugio improvisado que no es para ser habitado por humanos"
+        "es": "Otro refugio/lugar que no es para ser habitado por humanos"
        }
       },
       {
        "value": "Makeshift shelter",
        "text": {
         "default": "Makeshift shelter",
-        "es": "Refugio improvisado"
+        "es": "Refugio improvisado (una estructura hecha de materiales disponibles)"
        }
       },
       {
@@ -7354,14 +7354,14 @@
        "value": "Car or truck",
        "text": {
         "default": "Car or truck",
-        "es": "Auto o camión"
+        "es": "Auto o camioneta"
        }
       },
       {
        "value": "Van or SUV",
        "text": {
         "default": "Van or SUV",
-        "es": "Van/Furgoneta"
+        "es": "Van o furgoneta"
        }
       },
       {
