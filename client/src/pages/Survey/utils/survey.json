@@ -1962,7 +1962,7 @@
      "name": "cvrtm_prompt",
      "html": {
       "default": "<div style=\"margin: 6px 0;\"><strong>This next set of questions will be about your experience in various living situations and other individuals who live or have lived with you. Please remember that all your responses are completely confidential. Your responses will never be used to report, locate, or otherwise incriminate any individual.</strong></div>",
-      "es": "<div style=\"margin: 6px 0;\"><strong>Las siguientes preguntas se enfocarán en la experiencia de varias situaciones de vivienda y otras personas que viven o llegaron a vivir contigo. Por favor recuerda que todas tus respuestas serán completamente confidenciales, y ninguna de la información compartida será usada para reportar, encontrar, o incriminar a alguna persona.</strong></div>"
+      "es": "<div style=\"margin: 6px 0;\"><strong>Las siguientes preguntas se enfocarán en sus experiencias con distintas situaciones de vivienda y en las personas que viven o han vivido con usted. Por favor, recuerde que todas sus respuestas serán completamente confidenciales y que ninguna de la información que comparta se utilizará para reportar, localizar o incriminar a ninguna persona.</strong></div>"
      }
     },
     {
