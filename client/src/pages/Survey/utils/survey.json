@@ -7056,7 +7056,10 @@
       "default": "56A. When you most recently lost your housing, were you living in Los Angeles County?",
       "es": "56A. La última vez que perdió su vivienda, ¿vivía en el condado de Los Ángeles?"
      },
-     "description": "If asked to clarify, ask \"Were you living in Los Angeles County when you last became homeless?\"",
+     "description": {
+      "default": "If asked to clarify, ask \"Were you living in Los Angeles County when you last became homeless?\"",
+      "es": "If asked to clarify, ask \"¿Vivía en el condado de Los Ángeles la última vez que se quedó sin hogar?\""
+     },
      "choices": [
       {
        "value": "Yes",
