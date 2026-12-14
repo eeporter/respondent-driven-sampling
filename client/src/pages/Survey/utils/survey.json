@@ -4682,7 +4682,7 @@
        "name": "Q25f",
        "title": {
         "default": "38. How is {panel.Q24f} related to you?",
-        "es": "38. ¿Qué relación familiar tiene usted y {panel.Q24f}?"
+        "es": "38. ¿Qué relación familiar tiene usted con {panel.Q24f}?"
        },
        "choices": [
         {
