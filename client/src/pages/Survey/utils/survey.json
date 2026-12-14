@@ -5021,6 +5021,15 @@
       },
       {
        "type": "html",
+       "name": "Q28f_followup",
+       "html": {
+        "default": "<div style=\"margin: 6px 0;\"><strong>Does {panel.Q24f} identify with any other races or ethnicities?</strong></div><div style=\"margin: 0 0 6px 0; font-size: 0.9em; color: #555;\">Use same response area as above to mark any additional responses. Offer to read list of responses if needed.</div>",
+        "es": "<div style=\"margin: 6px 0;\"><strong>¿{panel.Q24f} se identifica con otras razas y/o etnias?</strong></div><div style=\"margin: 0 0 6px 0; font-size: 0.9em; color: #555;\">Use same response area as above to mark any additional responses. Offer to read list of responses if needed.</div>"
+       },
+       "visibleIf": "{panel.Q26f_unit} <> 'Respondent does not have family members 18 and older living with them'"
+      },
+      {
+       "type": "html",
        "name": "Q30f_prompt",
        "html": {
         "default": "<div style=\"margin: 6px 0 16px 0;\"><strong>Due to the personal nature of the following questions, we have response cards for you to tell me the number that corresponds to your answer.</strong></div>",
