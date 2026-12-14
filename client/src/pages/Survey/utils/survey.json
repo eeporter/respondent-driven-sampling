@@ -5248,7 +5248,7 @@
        "name": "Q32f",
        "title": {
         "default": "44. Has {panel.Q24f} served any active duty in the following?",
-        "es": "44. ¿{panel.Q24f} Ha cumplido servicio activo en lo siguiente?"
+        "es": "44. ¿{panel.Q24f} ha cumplido servicio activo en alguno de los siguientes?"
        },
        "description": "Read each of the response options (U.S. Armed Forces, National Guard, Reserves)",
        "choices": [
