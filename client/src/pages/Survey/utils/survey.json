@@ -7699,7 +7699,10 @@
       "default": "60. Are you currently enrolled in school or an educational program?",
       "es": "60. ¿Está actualmente inscrito/a en la escuela o en un programa educativo?"
      },
-     "description": "If yes, read each category that starts with \"Yes\" and choose ALL that apply. If no, select \"No, not currently enrolled\".",
+     "description": {
+      "default": "If yes, read each category that starts with \"Yes\" and choose ALL that apply. If no, select \"No, not currently enrolled\".",
+      "es": "If yes, read each category that starts with \"Sí\" and choose ALL that apply. If no, select \"No, actualmente no estoy inscrito/a\"."
+     },
      "choices": [
       {
        "value": "No, not currently enrolled",
