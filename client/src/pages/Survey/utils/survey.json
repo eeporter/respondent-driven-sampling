@@ -6742,7 +6742,7 @@
      "name": "Q42",
      "title": {
       "default": "53. This next question is about involvement in different systems, including child welfare systems. If you don't know or don't want to answer, let me know. Otherwise, say \"yes\" if you have ever been involved in any of the following systems:",
-      "es": "53. La siguiente pregunta es sobre su participación en varios sistemas. Si no sabe o no desea responder, hágamelo saber. De lo contrario, diga \"sí\" si ha participado en alguno de los siguientes sistemas."
+      "es": "53. La siguiente pregunta es sobre su participación en diferentes sistemas. Si no sabe o no desea responder, hágamelo saber. De lo contrario, diga \"sí\" si ha participado en alguno de los siguientes sistemas."
      },
      "description": "Please read each option and choose ALL that apply.",
      "choices": [
