@@ -849,8 +849,7 @@
           "choices": [
             "Yes",
             "No"
-          ],
-          "showOtherItem": true
+          ]
         },
         {
           "type": "text",
