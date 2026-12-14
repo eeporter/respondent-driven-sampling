@@ -6937,7 +6937,10 @@
       "default": "55. How long has it been since you moved into LA County?",
       "es": "55. ¿Hace cuánto tiempo se mudó al condado de Los Ángeles?"
      },
-     "description": "If respondent is unsure use an example, e.g, \"six months ago I move from out of state.\"",
+     "description": {
+      "default": "If respondent is unsure use an example, e.g, \"six months ago I move from out of state.\"",
+      "es": "If respondent is unsure use an example, e.g, \"hace seis meses me mudé de fuera del estado\"."
+     },
      "choices": [
       {
        "value": "Day(s)",
