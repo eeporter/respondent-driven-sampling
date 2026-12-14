@@ -5309,7 +5309,7 @@
        "name": "Q33f",
        "title": {
         "default": "45. What is {panel.Q24f}'s discharge status?",
-        "es": "45. ¿En qué tipo de estado fue dado/a de baja militar {panel.Q24f}?"
+        "es": "45. ¿Cuál es la condición de baja militar de {panel.Q24f}?"
        },
        "description": "If none of the below answers are given, select Other.",
        "choices": [
