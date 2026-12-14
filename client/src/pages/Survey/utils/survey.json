@@ -6596,7 +6596,7 @@
        "value": "Physical abuse by intimate partner or spouse",
        "text": {
         "default": "(3) Physical abuse by intimate partner or spouse",
-        "es": "(3) Abuso físico por parte de una pareja íntima o cónyuge"
+        "es": "(3) Abuso físico por parte de una pareja íntima o un/a esposo/a"
        }
       },
       {
@@ -6617,7 +6617,7 @@
        "value": "Sexual abuse by intimate partner or spouse",
        "text": {
         "default": "(6) Sexual abuse by intimate partner or spouse",
-        "es": "(6) Abuso sexual por parte de una pareja íntima o cónyuge"
+        "es": "(6) Abuso sexual por parte de una pareja íntima o un/a esposo/a"
        }
       },
       {
@@ -6631,7 +6631,7 @@
        "value": "Dating Violence",
        "text": {
         "default": "(8) Dating Violence",
-        "es": "(8) Violencia durante una cita"
+        "es": "(8) Violencia durante una cita romantica"
        }
       },
       {
