@@ -258,6 +258,29 @@ export const attachRadioDeselect = (survey: Model) => {
 	});
 };
 
+/**
+ * The "have you lived in a car / van / RV / tent / makeshift shelter" items
+ * (questions 14 & 15) are each one tick box. SurveyJS saves a tick box as a list,
+ * so a ticked item came out of the data as Q21_Car[0]. Save the single answer
+ * itself ("Yes", or nothing when unticked) so each item is one plain column.
+ * The tick box on screen is unchanged; it still shows ticked for "Yes".
+ */
+export const SINGLE_TICK_BOXES = [
+	'Q21_Car',
+	'Q21_Van',
+	'Q21_RV',
+	'Q21_Tent',
+	'Q21_MSh'
+];
+
+export const attachSingleTickBoxes = (survey: Model) => {
+	survey.onValueChanging.add((_sender, options) => {
+		if (!SINGLE_TICK_BOXES.includes(options.name)) return;
+		if (Array.isArray(options.value))
+			options.value = options.value.length ? options.value[0] : undefined;
+	});
+};
+
 // Helper function to initialize survey with or without existing data
 export const initializeSurvey = (
 	surveyByRefCode: SurveyDocument | null,
@@ -334,6 +357,7 @@ export const initializeSurvey = (
 	attachLanguageHandler(survey);
 	attachLocationChoiceColors(survey);
 	attachRadioDeselect(survey);
+	attachSingleTickBoxes(survey);
 	// Retired hub sites are not offered, except one a survey already has.
 	survey.onChoicesLoaded.add((_sender, options) => {
 		if (options.question.name !== 'location') return;
