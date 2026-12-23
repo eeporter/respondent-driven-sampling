@@ -8781,7 +8781,7 @@
     {
      "type": "html",
      "name": "gift_card_expiry_instructions",
-     "html": "<div style=\"background-color: #fff3cd; padding: 10px; margin: 10px 0;\"><strong>Instructions: Please inform the respondent that the Visa card(s) will expire after <span style=\"white-space: nowrap;\">December 30, 2027</span> and to remind them to use their Visa card before that date.</strong></div>"
+     "html": "<div style=\"background-color: #fff3cd; padding: 10px; margin: 10px 0;\"><strong>Instructions: Please inform the respondent that the Visa card(s) will expire after <span style=\"white-space: nowrap;\">December 30, 2027</span> and to remind them to use their Visa card before that date.</strong> Note that if the respondent is willing to accept the Visa card(s), you will be prompted to enter the 4-digit number found on the label of the card(s) in the survey below.</div>"
     },
     {
      "type": "radiogroup",
