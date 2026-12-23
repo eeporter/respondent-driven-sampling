@@ -8786,7 +8786,7 @@
     {
      "type": "radiogroup",
      "name": "gift_card_check",
-     "title": "Did the respondent receive their Visa Gift Card(s)?",
+     "title": "Is the respondent willing to receive their Visa card(s)?",
      "isRequired": true,
      "choices": [
       "Yes",
