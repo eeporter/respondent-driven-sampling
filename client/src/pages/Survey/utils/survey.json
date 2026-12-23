@@ -3324,7 +3324,7 @@
      "name": "Q11",
      "title": {
       "default": "26. Have you served on active duty in the following?",
-      "es": "26. ¿Ha cumplido servicio activo en lo siguiente?"
+      "es": "26. ¿Ha cumplido servicio activo en alguno de los siguientes?"
      },
      "description": "Read each of the response options below (U.S. Armed Forces, National Guard, Reserves).",
      "choices": [
